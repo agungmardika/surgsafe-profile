@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SurgSafe — Digitalisasi WHO Surgical Safety Checklist untuk Kamar Operasi</title>
+  <meta name="description" content="SurgSafe adalah platform digital WHO Surgical Safety Checklist yang membantu tim bedah, anestesi, dan perawat meningkatkan keselamatan pasien melalui verifikasi Sign In, Time Out, dan Sign Out secara real-time." />
+  <meta name="keywords" content="SurgSafe, WHO Surgical Safety Checklist, keselamatan pasien, kamar operasi, checklist bedah digital, Sign In Time Out Sign Out, kesehatan digital Indonesia" />
+  <meta name="author" content="SurgSafe" />
+  <meta name="theme-color" content="#0B2545" />
+  <link rel="canonical" href="https://surgsafe.id/" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://surgsafe.id/" />
+  <meta property="og:title" content="SurgSafe — Standar Keselamatan Bedah Digital" />
+  <meta property="og:description" content="Digitalisasi WHO Surgical Safety Checklist untuk verifikasi kamar operasi yang presisi, teraudit, dan kolaboratif." />
+  <meta property="og:locale" content="id_ID" />
+
+  <!-- Inline SVG Shield Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L10 13v17c0 14.8 9.4 27.6 22 31 12.6-3.4 22-16.2 22-31V13L32 4z' fill='%230B2545'/%3E%3Cpath d='M32 10L15 17v13c0 11.4 7.1 21.3 17 24.4 9.9-3.1 17-13 17-24.4V17L32 10z' fill='%23168A84' fill-opacity='.25'/%3E%3Cpath d='M22 33.5l7 7 14-15' fill='none' stroke='%231A73E8' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0B2545',
+              soft: '#0F2C4C',
+              deep: '#071A31'
+            },
+            tealmed: {
+              DEFAULT: '#168A84',
+              bright: '#1D9A93',
+              tint: '#EBF7F6'
+            },
+            action: {
+              DEFAULT: '#1A73E8',
+              bright: '#2589F5',
+              tint: '#EEF5FE'
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- AOS (Animate On Scroll) CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- SurgSafe Custom Styles -->
+  <link rel="stylesheet" href="assets/css/custom.css" />
+</head>
+<body class="bg-[#F8FAFC] text-[#0B2545] selection:bg-[#1A73E8]/15 selection:text-[#0B2545]">
+
+  <!-- Accessible Skip Link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#0B2545] focus:text-white focus:text-sm focus:font-semibold">
+    Lewati ke konten utama
+  </a>
+
+  <!-- ======================================================================
+       1. STICKY GLASSMORPHIC NAVBAR
+       ====================================================================== -->
+  <header id="site-navbar" class="nav-glass fixed top-0 inset-x-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-16 sm:h-20 flex items-center justify-between gap-4 py-3">
+
+        <!-- Brand Logo (uses assets/logo-surgsafe.png with automatic SVG shield fallback) -->
+        <a href="#beranda" class="inline-flex items-center gap-3 group focus:outline-none rounded-lg" aria-label="SurgSafe Beranda">
+          <span data-brand-logo class="inline-flex items-center justify-center shrink-0">
+            <img
+              src="assets/logo-surgsafe.png"
+              alt="Logo SurgSafe"
+              data-logo-img
+              class="hidden h-9 sm:h-10 w-auto object-contain"
+            />
+            <svg
+              data-logo-fallback
+              class="h-9 w-9 sm:h-10 sm:w-10 transition-transform duration-300 group-hover:scale-[1.03]"
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path d="M24 3L7 10.2V22.8C7 33.8 14.1 43.3 24 46C33.9 43.3 41 33.8 41 22.8V10.2L24 3Z" fill="#0B2545" />
+              <path d="M24 7.2L11 12.7V22.6C11 31.3 16.5 38.8 24 41.3C31.5 38.8 37 31.3 37 22.6V12.7L24 7.2Z" fill="#0F2C4C" stroke="#168A84" stroke-width="1.5" />
+              <path d="M24 14V21M20.5 17.5H27.5" stroke="#1D9A93" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M16.5 26.5L21.8 31.8L32.5 20.5" stroke="#2589F5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="flex flex-col leading-none">
+            <span class="font-display font-extrabold text-[19px] sm:text-[21px] tracking-tight text-[#0B2545]">
+              Surg<span class="text-[#168A84]">Safe</span>
+            </span>
+            <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 mt-0.5">
+              Surgical Safety
+            </span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-8" aria-label="Navigasi Utama">
+          <a href="#tentang" class="nav-link text-sm font-medium text-slate-600 hover:text-[#0B2545] transition-colors">
+            Tentang
+          </a>
+          <a href="#fase-keselamatan" class="nav-link text-sm font-medium text-slate-600 hover:text-[#0B2545] transition-colors">
+            3 Fase Keselamatan
+          </a>
+          <a href="#fitur" class="nav-link text-sm font-medium text-slate-600 hover:text-[#0B2545] transition-colors">
+            Fitur Aplikasi
+          </a>
+          <a href="#kontak" class="nav-link text-sm font-medium text-slate-600 hover:text-[#0B2545] transition-colors">
+            Kontak
+          </a>
+        </nav>
+
+        <!-- Desktop CTA Buttons -->
+        <div class="hidden lg:flex items-center gap-3">
+          <a
+            href="#kontak"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold text-[#0B2545] border border-slate-300/90 bg-white/80 hover:bg-white hover:border-slate-400 transition-all duration-200"
+          >
+            Hubungi Kami
+          </a>
+          <button
+            type="button"
+            data-open-download-modal
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#1A73E8] hover:bg-[#1565D0] shadow-sm shadow-[#1A73E8]/25 transition-all duration-200"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+              <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+            </svg>
+            Unduh Aplikasi
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 bg-white text-[#0B2545] hover:bg-slate-50 transition-colors"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Buka menu navigasi"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-1.5">
+        <a href="#tentang" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#0B2545] hover:bg-slate-100/80 transition-colors">
+          Tentang
+        </a>
+        <a href="#fase-keselamatan" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#0B2545] hover:bg-slate-100/80 transition-colors">
+          3 Fase Keselamatan
+        </a>
+        <a href="#fitur" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#0B2545] hover:bg-slate-100/80 transition-colors">
+          Fitur Aplikasi
+        </a>
+        <a href="#kontak" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#0B2545] hover:bg-slate-100/80 transition-colors">
+          Kontak
+        </a>
+        <div class="pt-3 mt-2 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a href="#kontak" class="w-full text-center px-4 py-2.5 rounded-xl text-sm font-semibold text-[#0B2545] border border-slate-300 bg-white">
+            Hubungi Kami
+          </a>
+          <button
+            type="button"
+            data-open-download-modal
+            data-close-mobile
+            class="w-full text-center px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#1A73E8] hover:bg-[#1565D0]"
+          >
+            Unduh Aplikasi
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ======================================================================
+         2. HERO SECTION + INTERACTIVE MOBILE UI MOCKUP
+         ====================================================================== -->
+    <section id="beranda" class="relative pt-28 pb-20 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28 overflow-hidden clinical-grid">
+      <!-- Restrained Clinical Radial Accent -->
+      <div class="pointer-events-none absolute -top-24 right-0 w-[34rem] h-[34rem] rounded-full bg-[#168A84]/[0.07] blur-3xl"></div>
+      <div class="pointer-events-none absolute top-40 -left-24 w-[28rem] h-[28rem] rounded-full bg-[#1A73E8]/[0.06] blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Column: Editorial Clinical Messaging -->
+          <div class="lg:col-span-6 xl:col-span-6 space-y-7" data-aos="fade-up">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-sm">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-pulse-dot absolute inline-flex h-full w-full rounded-full bg-[#168A84]"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#168A84]"></span>
+              </span>
+              <span class="text-xs font-semibold tracking-wide text-[#0F2C4C]">
+                Standar WHO Surgical Safety Checklist
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] leading-[1.12] tracking-[-0.028em] text-[#0B2545]">
+              Digitalisasi Keselamatan Bedah untuk Setiap
+              <span class="text-[#168A84]">Kamar Operasi.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg leading-relaxed text-slate-600 max-w-xl">
+              SurgSafe menghadirkan <strong class="font-semibold text-[#0B2545]">WHO Surgical Safety Checklist</strong> dalam alur digital yang terstruktur, cepat diverifikasi, dan teraudit secara real-time—membantu tim bedah, anestesi, dan perawat menjaga keselamatan pasien di setiap prosedur.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+              <button
+                type="button"
+                data-open-download-modal
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-sm sm:text-[15px] font-semibold text-white bg-[#1A73E8] hover:bg-[#1565D0] shadow-md shadow-[#1A73E8]/25 transition-all duration-200"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+                  <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+                </svg>
+                Unduh Aplikasi SurgSafe
+              </button>
+              <a
+                href="#fase-keselamatan"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-[15px] font-semibold text-[#0B2545] bg-white border border-slate-300/90 hover:border-[#168A84] hover:text-[#168A84] transition-all duration-200"
+              >
+                Pelajari 3 Fase WHO
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14m-6-6l6 6-6 6" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Clinical Precision Highlights Strip -->
+            <div class="pt-4 border-t border-slate-200/90 grid grid-cols-3 gap-4 max-w-lg">
+              <div>
+                <p class="font-display font-bold text-lg sm:text-xl text-[#0B2545] tabular-nums">3 Fase</p>
+                <p class="text-xs text-slate-500 mt-0.5">Protokol Resmi WHO</p>
+              </div>
+              <div class="border-l border-slate-200/90 pl-4">
+                <p class="font-display font-bold text-lg sm:text-xl text-[#168A84]">Real-Time</p>
+                <p class="text-xs text-slate-500 mt-0.5">Validasi &amp; Audit Trail</p>
+              </div>
+              <div class="border-l border-slate-200/90 pl-4">
+                <p class="font-display font-bold text-lg sm:text-xl text-[#1A73E8]">Terenkripsi</p>
+                <p class="text-xs text-slate-500 mt-0.5">Keamanan Data Klinis</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Mobile App UI Mockup -->
+          <div class="lg:col-span-6 xl:col-span-6 flex justify-center lg:justify-end" data-aos="zoom-in" data-aos-delay="120">
+            <div class="relative w-full max-w-[400px]">
+
+              <!-- Interactive Hint Pill above device -->
+              <div class="flex items-center justify-between mb-3 px-1">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F2C4C]">
+                  <span class="w-2 h-2 rounded-full bg-[#1A73E8]"></span>
+                  Simulasi Interaktif Aplikasi Mobile
+                </span>
+                <span class="text-[11px] font-medium text-slate-500">
+                  Klik item untuk verifikasi
+                </span>
+              </div>
+
+              <!-- Sleek Smartphone Device Frame -->
+              <div id="sim-device-card" class="device-frame rounded-[2rem] bg-[#0B2545] p-2.5 sm:p-3 transition-shadow duration-300">
+                <div class="rounded-[1.5rem] bg-[#F8FAFC] overflow-hidden border border-slate-200/80">
+
+                  <!-- Mobile Status & App Header -->
+                  <div class="bg-[#0B2545] text-white px-4 pt-3 pb-4">
+                    <div class="flex items-center justify-between text-[10px] font-medium text-slate-300 mb-3">
+                      <span class="tabular-nums">08:42 WIB</span>
+                      <span class="w-16 h-1.5 rounded-full bg-white/15"></span>
+                      <span class="inline-flex items-center gap-1 text-[#1D9A93] font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#1D9A93]"></span>
+                        Terhubung
+                      </span>
+                    </div>
+
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <p class="text-[10.5px] uppercase tracking-wider font-semibold text-[#1D9A93]">
+                          OK-03 • Bedah Umum
+                        </p>
+                        <h2 class="font-display font-bold text-sm sm:text-[15px] text-white mt-0.5">
+                          Checklist Keselamatan WHO
+                        </h2>
+                        <p class="text-[11px] text-slate-300 tabular-nums mt-0.5">
+                          ID Kasus: OP-2026-0418
+                        </p>
+                      </div>
+                      <span
+                        id="sim-global-count"
+                        class="shrink-0 px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[11px] font-semibold text-white tabular-nums"
+                      >
+                        6/12 Item WHO
+                      </span>
+                    </div>
+
+                    <!-- Interactive Phase Segmented Tabs -->
+                    <div class="mt-3.5 grid grid-cols-3 gap-1 p-1 rounded-xl bg-white/10" role="tablist" aria-label="Pilih fase WHO Surgical Safety Checklist">
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected="true"
+                        data-phase="sign-in"
+                        class="sim-tab py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-200 flex items-center justify-center gap-1.5"
+                      >
+                        <span data-tab-dot class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                        Sign In
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-phase="time-out"
+                        class="sim-tab py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-200 flex items-center justify-center gap-1.5"
+                      >
+                        <span data-tab-dot class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                        Time Out
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-phase="sign-out"
+                        class="sim-tab py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-200 flex items-center justify-center gap-1.5"
+                      >
+                        <span data-tab-dot class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                        Sign Out
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Active Phase Progress Bar & Status -->
+                  <div class="px-4 py-3 bg-white border-b border-slate-200/80">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <p id="sim-phase-title" class="font-display font-bold text-sm text-[#0B2545]">
+                          Sign In
+                        </p>
+                        <p id="sim-phase-subtitle" class="text-[11px] text-slate-500">
+                          Sebelum Induksi Anestesi
+                        </p>
+                      </div>
+                      <span id="sim-phase-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#1A73E8]/10 text-[#1A73E8] border border-[#1A73E8]/20">
+                        Verifikasi Aktif
+                      </span>
+                    </div>
+
+                    <div class="mt-2.5 flex items-center gap-2.5">
+                      <div class="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+                        <div
+                          id="sim-progress-bar"
+                          class="h-full rounded-full bg-[#1A73E8] transition-all duration-300"
+                          style="width: 75%"
+                        ></div>
+                      </div>
+                      <span id="sim-progress-text" class="text-[11px] font-semibold text-[#0B2545] tabular-nums shrink-0">
+                        3/4 (75%)
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Interactive Checklist Items Container -->
+                  <div id="sim-checklist-items" class="p-3.5 space-y-2 bg-[#F8FAFC] min-h-[252px]">
+                    <!-- Populated dynamically by assets/js/main.js -->
+                  </div>
+
+                  <!-- Mobile Action Footer & Audit Stamp -->
+                  <div class="px-4 py-3 bg-white border-t border-slate-200/80 space-y-2">
+                    <button
+                      id="sim-verify-btn"
+                      type="button"
+                      class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#0B2545] text-white hover:bg-[#133661] transition-colors"
+                    >
+                      Verifikasi Seluruh Item Sign In
+                    </button>
+                    <div class="flex items-center justify-between text-[10.5px] text-slate-400">
+                      <span id="sim-audit-time" class="tabular-nums">Log tersinkronisasi • Siap audit</span>
+                      <span class="font-semibold text-[#168A84]">AES-256</span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Subtle Floating Clinical Team Synchronization Badge (Desktop) -->
+              <div class="hidden sm:flex items-center gap-3 glass-card rounded-2xl px-3.5 py-2.5 absolute -bottom-5 -left-6 animate-float-slow">
+                <div class="w-9 h-9 rounded-xl bg-[#168A84]/[0.12] text-[#168A84] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="M9 12l2 2 4-4" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-[#0B2545] leading-tight">Kolaborasi Lintas Tim</p>
+                  <p class="text-[11px] text-slate-500">Bedah • Anestesi • Perawat</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. TENTANG SURGSAFE (KONTEKS KLINIS)
+         ====================================================================== -->
+    <section id="tentang" class="py-16 sm:py-20 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-5" data-aos="fade-up">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#168A84]">
+              Tentang SurgSafe
+            </p>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-[34px] leading-tight tracking-tight text-[#0B2545] mt-2.5">
+              Mengubah Formulir Kertas Menjadi Protokol Keselamatan Digital yang Presisi.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5" data-aos="fade-up" data-aos-delay="100">
+            <div class="rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-6">
+              <div class="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">
+                <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                Tantangan Checklist Manual
+              </div>
+              <p class="text-sm leading-relaxed text-slate-600">
+                Pencatatan berbasis kertas di ruang operasi sering terburu-buru, rentan item terlewat tanpa peringatan, sulit dibaca ulang, dan memakan waktu saat proses audit mutu serta akreditasi rumah sakit.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-[#168A84]/30 bg-[#EBF7F6]/55 p-6">
+              <div class="inline-flex items-center gap-2 text-xs font-semibold text-[#168A84] uppercase tracking-wider mb-3">
+                <span class="w-2 h-2 rounded-full bg-[#168A84]"></span>
+                Pendekatan SurgSafe
+              </div>
+              <p class="text-sm leading-relaxed text-[#0F2C4C]">
+                SurgSafe memandu tim operasi menyelesaikan verifikasi wajib secara berurutan dengan validasi real-time, pencatatan waktu otomatis, serta arsip digital yang aman dan mudah ditelusuri.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. 3 FASE KESELAMATAN OPERASI (WHO SURGICAL SAFETY CHECKLIST)
+         ====================================================================== -->
+    <section id="fase-keselamatan" class="py-20 sm:py-24 lg:py-28 bg-[#F8FAFC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="max-w-2xl" data-aos="fade-up">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#168A84]">
+            3 Fase Keselamatan Operasi
+          </p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-[#0B2545] mt-2.5">
+            Tiga Tahap Krusial Standar WHO dalam Satu Alur Terkendali
+          </h2>
+          <p class="text-base text-slate-600 leading-relaxed mt-3.5">
+            Setiap tahapan memiliki gerbang verifikasi spesifik untuk memastikan kesiapan pasien, koordinasi tim klinis, dan kelengkapan pascatindakan sebelum beralih ke fase berikutnya.
+          </p>
+        </div>
+
+        <!-- Staggered 3-Phase Cards -->
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7">
+
+          <!-- FASE 01: SIGN IN -->
+          <article
+            class="phase-card group relative flex flex-col justify-between rounded-2xl bg-white border border-slate-200/90 p-7 overflow-hidden"
+            data-aos="fade-up"
+            data-aos-delay="0"
+          >
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#168A84] to-[#1D9A93]"></div>
+
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#EBF7F6] text-[#168A84] border border-[#168A84]/20">
+                  FASE 01
+                </span>
+                <span class="font-display font-extrabold text-2xl text-slate-200 tabular-nums select-none">
+                  01
+                </span>
+              </div>
+
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-[#EBF7F6] text-[#168A84] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 11l3 3L22 4" />
+                    <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-xl text-[#0B2545]">Sign In</h3>
+                  <p class="text-xs font-semibold text-[#168A84] uppercase tracking-wide">
+                    Sebelum Induksi Anestesi
+                  </p>
+                </div>
+              </div>
+
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Verifikasi fundamental yang dilakukan bersama pasien, perawat, dan dokter anestesi guna memastikan kondisi klinis dan kesiapan peralatan sebelum induksi dimulai.
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-sm text-[#0F2C4C]">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 mt-0.5 text-[#168A84] shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+                  </svg>
+                  <span>Konfirmasi identitas, lokasi, prosedur &amp; <em>informed consent</em></span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 mt-0.5 text-[#168A84] shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+                  </svg>
+                  <span>Pemeriksaan <em>site marking</em>, mesin anestesi &amp; pulse oximeter</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 mt-0.5 text-[#168A84] shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+                  </svg>
+                  <span>Skrining alergi, risiko aspirasi jalan napas &amp; perdarahan</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-slate-100">
+              <button
+                type="button"
+                data-open-sim-phase="sign-in"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#168A84] hover:text-[#0B2545] transition-colors"
+              >
+                Coba Sign In di Simulasi
+                <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14m-6-6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- FASE 02: TIME OUT -->
+          <article
+            class="phase-card group relative flex flex-col justify-between rounded-2xl bg-white border border-slate-200/90 p-7 overflow-hidden"
+            data-aos="fade-up"
+            data-aos-delay="120"
+          >
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#1A73E8] to-[#2589F5]"></div>
+
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#EEF5FE] text-[#1A73E8] border border-[#1A73E8]/20">
+                  FASE 02
+                </span>
+                <span class="font-display font-extrabold text-2xl text-slate-200 tabular-nums select-none">
+                  02
+                </span>
+              </div>
+
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-[#EEF5FE] text-[#1A73E8] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-xl text-[#0B2545]">Time Out</h3>
+                  <p class="text-xs font-semibold text-[#1A73E8] uppercase tracking-wide">
+                    Sebelum Insisi Kulit
+                  </p>
+                </div>
+              </div>
+
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Jeda koordinasi singkat oleh seluruh tim bedah, anestesi, dan keperawatan sesaat sebelum insisi dilakukan untuk menyelaraskan rencana tindakan dan mitigasi risiko kritis.
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-sm text-[#0F2C4C]">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 mt-0.5 text-[#1A73E8] shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+                  </svg>
+                  <span>Perkenalan nama &amp; peran seluruh anggota tim operasi</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 mt-0.5 text-[#1A73E8] shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+                  </svg>
+                  <span>Konfirmasi ulang pasien, prosedur &amp; antibiotik profilaksis</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 mt-0.5 text-[#1A73E8] shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+                  </svg>
+                  <span>Antisipasi kejadian kritis &amp; peninjauan pencitraan diagnostik</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-slate-100">
+              <button
+                type="button"
+                data-open-sim-phase="time-out"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1A73E8] hover:text-[#0B2545] transition-colors"
+              >
+                Coba Time Out di Simulasi
+                <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14m-6-6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- FASE 03: SIGN OUT -->
+          <article
+            class="phase-card group relative flex flex-col justify-between rounded-2xl bg-white border border-slate-200/90 p-7 overflow-hidden"
+            data-aos="fade-up"
+            data-aos-delay="240"
+          >
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#0B2545] to-[#168A84]"></div>
+
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#0B2545]/[0.08] text-[#0B2545] border border-[#0B2545]/15">
+                  FASE 03
+                </span>
+                <span class="font-display font-extrabold text-2xl text-slate-200 tabular-nums select-none">
+                  03
+                </span>
+              </div>
+
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-[#0B2545]/[0.08] text-[#0B2545] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="M9 12l2 2 4-4" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-xl text-[#0B2545]">Sign Out</h3>
+                  <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+                    Sebelum Pasien Keluar Kamar Operasi
+                  </p>
+                </div>
+              </div>
+
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Peninjauan akhir sebelum pasien dipindahkan ke ruang pemulihan untuk memastikan akurasi penghitungan instrumen, pelabelan spesimen, dan kesinambungan perawatan pascabedah.
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-sm text-[#0F2C4C]">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 mt-0.5 text-[#0B2545] shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+                  </svg>
+                  <span>Konfirmasi verbal tindakan &amp; penghitungan instrumen, kasa, jarum</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 mt-0.5 text-[#0B2545] shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+                  </svg>
+                  <span>Verifikasi pelabelan spesimen patologi sesuai data pasien</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 mt-0.5 text-[#0B2545] shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+                  </svg>
+                  <span>Catatan kendala alat &amp; fokus utama pemulihan pascaoperasi</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-slate-100">
+              <button
+                type="button"
+                data-open-sim-phase="sign-out"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B2545] hover:text-[#168A84] transition-colors"
+              >
+                Coba Sign Out di Simulasi
+                <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14m-6-6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. KEUNGGULAN & FITUR UTAMA APLIKASI SURGSAFE
+         ====================================================================== -->
+    <section id="fitur" class="py-20 sm:py-24 lg:py-28 bg-white border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6" data-aos="fade-up">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#1A73E8]">
+              Fitur Utama Aplikasi
+            </p>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-[#0B2545] mt-2.5">
+              Dirancang untuk Kecepatan Klinis dan Akurasi Dokumentasi
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-slate-600 max-w-md leading-relaxed">
+            Antarmuka bersih dengan kontras tinggi agar mudah dioperasikan di lingkungan kamar operasi yang dinamis dan penuh konsentrasi.
+          </p>
+        </div>
+
+        <!-- 2x2 Precision Bento Feature Grid -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Feature 1: Validasi Input Real-Time -->
+          <div class="feature-card rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-7 sm:p-8 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="0">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-[#EEF5FE] text-[#1A73E8] border border-[#1A73E8]/15 flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-[#0B2545] mt-5">
+                Validasi Input Real-Time
+              </h3>
+              <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed mt-2.5">
+                Sistem secara otomatis memantau kelengkapan setiap butir keselamatan wajib dan memberi indikator visual jelas jika masih ada item kritis yang belum terkonfirmasi sebelum transisi fase.
+              </p>
+            </div>
+            <!-- Compact Clinical UI Micro-Preview -->
+            <div class="mt-6 rounded-xl bg-white border border-slate-200/80 p-3.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#168A84] shrink-0"></span>
+                <span class="text-xs font-medium text-[#0B2545] truncate">Pencegahan item kritis terlewat</span>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-md bg-[#EBF7F6] text-[#168A84] text-[11px] font-bold">
+                100% Tervalidasi
+              </span>
+            </div>
+          </div>
+
+          <!-- Feature 2: Rekam Jejak & Audit Trail Digital -->
+          <div class="feature-card rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-7 sm:p-8 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-[#EBF7F6] text-[#168A84] border border-[#168A84]/20 flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="9" y1="13" x2="15" y2="13" />
+                  <line x1="9" y1="17" x2="13" y2="17" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-[#0B2545] mt-5">
+                Rekam Jejak &amp; Audit Trail Digital
+              </h3>
+              <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed mt-2.5">
+                Setiap verifikasi tercatat lengkap bersama stempel waktu (<em>timestamp</em>) dan identitas penanggung jawab fase, memudahkan evaluasi mutu klinis dan pemenuhan dokumen akreditasi rumah sakit.
+              </p>
+            </div>
+            <!-- Compact Clinical Audit Micro-Preview -->
+            <div class="mt-6 rounded-xl bg-white border border-slate-200/80 p-3.5 flex items-center justify-between gap-3">
+              <div class="text-xs text-slate-600 tabular-nums truncate">
+                <span class="font-semibold text-[#0B2545]">Log #TO-02</span> • Time Out terkonfirmasi
+              </div>
+              <span class="shrink-0 text-[11px] font-semibold text-slate-400 tabular-nums">
+                08:42:15 WIB
+              </span>
+            </div>
+          </div>
+
+          <!-- Feature 3: Kolaborasi Tim Bedah, Anestesi & Perawat -->
+          <div class="feature-card rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-7 sm:p-8 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="180">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-[#0B2545]/[0.08] text-[#0B2545] border border-[#0B2545]/[0.12] flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 00-3-3.87" />
+                  <path d="M16 3.13a4 4 0 010 7.75" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-[#0B2545] mt-5">
+                Kolaborasi Tim Bedah, Anestesi &amp; Perawat
+              </h3>
+              <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed mt-2.5">
+                Memperjelas pembagian tanggung jawab lintas profesi di ruang operasi agar komunikasi verbal saat <em>Sign In</em>, <em>Time Out</em>, dan <em>Sign Out</em> berlangsung konsisten tanpa miskomunikasi.
+              </p>
+            </div>
+            <!-- Compact Team Roles Strip -->
+            <div class="mt-6 flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-lg bg-white border border-slate-200/90 text-[11.5px] font-semibold text-[#0B2545]">
+                Dokter Bedah
+              </span>
+              <span class="px-3 py-1 rounded-lg bg-white border border-slate-200/90 text-[11.5px] font-semibold text-[#168A84]">
+                Dokter Anestesi
+              </span>
+              <span class="px-3 py-1 rounded-lg bg-white border border-slate-200/90 text-[11.5px] font-semibold text-[#1A73E8]">
+                Perawat Perioperatif
+              </span>
+            </div>
+          </div>
+
+          <!-- Feature 4: Keamanan Data Terenkripsi -->
+          <div class="feature-card rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-7 sm:p-8 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="260">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-[#EEF5FE] text-[#1A73E8] border border-[#1A73E8]/15 flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0110 0v4" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-[#0B2545] mt-5">
+                Keamanan Data Terenkripsi
+              </h3>
+              <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed mt-2.5">
+                Seluruh pertukaran dan penyimpanan data dilindungi dengan enkripsi modern, pembatasan akses berbasis peran pengguna, serta tata kelola privasi yang selaras dengan regulasi perlindungan data pribadi.
+              </p>
+            </div>
+            <!-- Compact Security Strip -->
+            <div class="mt-6 rounded-xl bg-white border border-slate-200/80 p-3.5 flex items-center justify-between gap-3">
+              <span class="text-xs font-medium text-[#0B2545]">Transmisi TLS/HTTPS &amp; Akses Terbatas</span>
+              <a href="privacy.html" class="shrink-0 text-[11px] font-semibold text-[#1A73E8] hover:underline">
+                Kebijakan Privasi &rarr;
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. VISI & KREDIBILITAS KLINIS
+         ====================================================================== -->
+    <section id="visi" class="relative py-20 sm:py-24 bg-[#0B2545] text-white overflow-hidden clinical-grid-dark">
+      <div class="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full bg-[#168A84]/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -left-24 -bottom-24 w-96 h-96 rounded-full bg-[#1A73E8]/15 blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <div class="lg:col-span-5" data-aos="fade-up">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#1D9A93]">
+              Visi &amp; Kredibilitas Klinis
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight tracking-tight text-white mt-4">
+              Mengurangi <em>Human Error</em> Melalui Disiplin Standar Keselamatan Global.
+            </h2>
+            <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+              Setiap tindakan bedah menuntut ketelitian tanpa kompromi. SurgSafe dibangun dengan keyakinan bahwa teknologi kesehatan terbaik adalah teknologi yang memperkuat budaya keselamatan pasien tanpa menambah beban administratif tenaga medis.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4" data-aos="fade-up" data-aos-delay="120">
+            <div class="rounded-2xl bg-white/[0.06] border border-white/[0.12] p-6 backdrop-blur-sm">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-[#168A84]/25 text-[#1D9A93] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20" />
+                    <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-base sm:text-lg text-white">
+                    Berlandaskan Pedoman WHO Safe Surgery Saves Lives
+                  </h3>
+                  <p class="text-sm text-slate-300 leading-relaxed mt-1.5">
+                    Struktur checklist dirancang selaras dengan standar internasional WHO Surgical Safety Checklist sehingga relevan diterapkan pada kamar operasi rumah sakit di Indonesia.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white/[0.06] border border-white/[0.12] p-6 backdrop-blur-sm">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-[#1A73E8]/25 text-[#60A5FA] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="M9 12l2 2 4-4" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-base sm:text-lg text-white">
+                    Mendukung Mutu Klinis &amp; Kesiapan Akreditasi Rumah Sakit
+                  </h3>
+                  <p class="text-sm text-slate-300 leading-relaxed mt-1.5">
+                    Dokumentasi keselamatan bedah yang konsisten dan teraudit membantu komite mutu dan tim manajemen rumah sakit memantau kepatuhan Sasaran Keselamatan Pasien (SKP).
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white/[0.06] border border-white/[0.12] p-6 backdrop-blur-sm">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-white/[0.12] text-white flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-base sm:text-lg text-white">
+                    Ringan, Responsif &amp; Bebas Friksi di Ruang Bedah
+                  </h3>
+                  <p class="text-sm text-slate-300 leading-relaxed mt-1.5">
+                    Alur verifikasi ringkas dengan tombol sentuh ergonomis memungkinkan tenaga medis menyelesaikan pengecekan secara tepat tanpa menghambat ritme operasional kamar bedah.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. CTA BANNER & KONTAK RESMI
+         ====================================================================== -->
+    <section id="kontak" class="py-20 sm:py-24 bg-[#F8FAFC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="relative rounded-3xl bg-white border border-slate-200/90 shadow-xl shadow-[#0B2545]/[0.06] overflow-hidden p-8 sm:p-12 lg:p-14"
+          data-aos="fade-up"
+        >
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#0B2545] via-[#168A84] to-[#1A73E8]"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#168A84]">
+                Kolaborasi &amp; Implementasi Klinis
+              </p>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-[#0B2545]">
+                Siap Menghadirkan Standar Keselamatan Bedah Digital di Rumah Sakit Anda?
+              </h2>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+                Kami terbuka untuk diskusi uji coba klinis (<em>pilot project</em>), demo aplikasi bagi tim kamar operasi, serta kemitraan dengan rumah sakit dan institusi kesehatan di seluruh Indonesia.
+              </p>
+
+              <div class="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+                <a
+                  href="mailto:surgsafe.id@gmail.com?subject=Permintaan%20Demo%20%26%20Kolaborasi%20SurgSafe"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-white bg-[#1A73E8] hover:bg-[#1565D0] shadow-md shadow-[#1A73E8]/20 transition-all duration-200"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                  Hubungi Tim SurgSafe
+                </a>
+
+                <button
+                  type="button"
+                  data-copy-email="surgsafe.id@gmail.com"
+                  class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-[#0B2545] bg-[#F8FAFC] border border-slate-300/90 hover:border-[#168A84] hover:text-[#168A84] transition-all duration-200"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                  </svg>
+                  <span data-copy-label>Salin Email Resmi</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Official Contact Details Card -->
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-6 space-y-5">
+                <h3 class="font-display font-bold text-base text-[#0B2545]">
+                  Informasi Kontak Resmi
+                </h3>
+
+                <div class="space-y-4">
+                  <div class="flex items-start gap-3.5">
+                    <div class="w-9 h-9 rounded-lg bg-[#EEF5FE] text-[#1A73E8] flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <polyline points="22,6 12,13 2,6" />
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-medium text-slate-500">Email Resmi</p>
+                      <a href="mailto:surgsafe.id@gmail.com" class="text-sm font-semibold text-[#0B2545] hover:text-[#1A73E8] break-all">
+                        surgsafe.id@gmail.com
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-3.5">
+                    <div class="w-9 h-9 rounded-lg bg-[#EBF7F6] text-[#168A84] flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="2" y1="12" x2="22" y2="12" />
+                        <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-medium text-slate-500">Website Resmi</p>
+                      <a href="https://surgsafe.id" class="text-sm font-semibold text-[#0B2545] hover:text-[#168A84]">
+                        https://surgsafe.id
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-3.5">
+                    <div class="w-9 h-9 rounded-lg bg-[#0B2545]/[0.08] text-[#0B2545] flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-medium text-slate-500">Kepatuhan &amp; Privasi</p>
+                      <a href="privacy.html" class="text-sm font-semibold text-[#1A73E8] hover:underline">
+                        Baca Kebijakan Privasi SurgSafe
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       8. FOOTER PROFESIONAL
+       ====================================================================== -->
+  <footer class="bg-[#0B2545] text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-4">
+          <a href="#beranda" class="inline-flex items-center gap-3 focus:outline-none rounded-lg">
+            <span data-brand-logo class="inline-flex items-center justify-center shrink-0">
+              <img
+                src="assets/logo-surgsafe.png"
+                alt="Logo SurgSafe"
+                data-logo-img
+                class="hidden h-9 w-auto object-contain bg-white/95 rounded-lg p-1"
+              />
+              <svg
+                data-logo-fallback
+                class="h-9 w-9"
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path d="M24 3L7 10.2V22.8C7 33.8 14.1 43.3 24 46C33.9 43.3 41 33.8 41 22.8V10.2L24 3Z" fill="#0F2C4C" stroke="#1D9A93" stroke-width="1.6" />
+                <path d="M24 13.5V20.5M20.5 17H27.5" stroke="#1D9A93" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M16.5 26.5L21.8 31.8L32.5 20.5" stroke="#2589F5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="font-display font-extrabold text-xl tracking-tight text-white">
+              Surg<span class="text-[#1D9A93]">Safe</span>
+            </span>
+          </a>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+            Platform digital WHO Surgical Safety Checklist untuk mendukung standar keselamatan pasien yang presisi, kolaboratif, dan teraudit di kamar operasi.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-display font-bold text-xs uppercase tracking-[0.14em] text-white">
+            Navigasi
+          </h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#tentang" class="text-slate-400 hover:text-white transition-colors">Tentang SurgSafe</a></li>
+            <li><a href="#fase-keselamatan" class="text-slate-400 hover:text-white transition-colors">3 Fase Keselamatan</a></li>
+            <li><a href="#fitur" class="text-slate-400 hover:text-white transition-colors">Fitur Aplikasi</a></li>
+            <li><a href="#kontak" class="text-slate-400 hover:text-white transition-colors">Kontak &amp; Kolaborasi</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal & Official Contact -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="font-display font-bold text-xs uppercase tracking-[0.14em] text-white">
+            Legal &amp; Kontak Resmi
+          </h4>
+          <ul class="space-y-2.5 text-sm">
+            <li>
+              <a href="privacy.html" class="text-slate-400 hover:text-[#1D9A93] transition-colors">
+                Kebijakan Privasi (Privacy Policy)
+              </a>
+            </li>
+            <li>
+              <a href="mailto:surgsafe.id@gmail.com" class="text-slate-400 hover:text-white transition-colors">
+                surgsafe.id@gmail.com
+              </a>
+            </li>
+            <li>
+              <a href="https://surgsafe.id" class="text-slate-400 hover:text-white transition-colors">
+                surgsafe.id
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; 2026 SurgSafe. All rights reserved.</p>
+        <div class="flex items-center gap-5">
+          <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="mailto:surgsafe.id@gmail.com" class="hover:text-white transition-colors">surgsafe.id@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       DOWNLOAD / PILOT ACCESS MODAL
+       ====================================================================== -->
+  <div
+    id="download-modal"
+    class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-[#0B2545]/60 backdrop-blur-sm modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="download-modal-title"
+  >
+    <div class="modal-panel relative w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl p-6 sm:p-7">
+      <button
+        type="button"
+        data-close-download-modal
+        class="absolute top-4 right-4 w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-[#0B2545] hover:bg-slate-100 transition-colors"
+        aria-label="Tutup jendela"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+
+      <div class="w-11 h-11 rounded-xl bg-[#EEF5FE] text-[#1A73E8] flex items-center justify-center">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+          <line x1="12" y1="18" x2="12.01" y2="18" />
+        </svg>
+      </div>
+
+      <h3 id="download-modal-title" class="font-display font-bold text-xl text-[#0B2545] mt-4">
+        Akses Aplikasi SurgSafe
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed mt-2">
+        Aplikasi mobile <strong>SurgSafe</strong> untuk Android sedang dipersiapkan untuk rilis resmi di Google Play Store. Rumah sakit dan tenaga medis dapat mengajukan akses uji coba awal (<em>early clinical access</em>) melalui tim kami.
+      </p>
+
+      <div class="mt-5 rounded-xl bg-[#F8FAFC] border border-slate-200/90 p-4 space-y-2 text-xs text-slate-600">
+        <div class="flex items-center justify-between">
+          <span class="font-medium text-slate-500">Platform</span>
+          <span class="font-semibold text-[#0B2545]">Android (Google Play)</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-medium text-slate-500">Kontak Onboarding</span>
+          <span class="font-semibold text-[#168A84]">surgsafe.id@gmail.com</span>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
+        <a
+          href="mailto:surgsafe.id@gmail.com?subject=Permintaan%20Akses%20Aplikasi%20SurgSafe"
+          class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#1A73E8] hover:bg-[#1565D0] transition-colors"
+        >
+          Ajukan Akses via Email
+        </a>
+        <button
+          type="button"
+          data-close-download-modal
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AOS JS via CDN -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <!-- Main Interactive Logic -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

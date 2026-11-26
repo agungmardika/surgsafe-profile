@@ -1,0 +1,274 @@
+/* ==========================================================================
+   SurgSafe — Custom Stylesheet
+   Palette:
+   - Deep Navy:          #0B2545 / #0F2C4C
+   - Medical Teal:       #168A84 / #1D9A93
+   - Vibrant Action Blue:#1A73E8 / #2589F5
+   - Metallic Slate:     #94A3B8 / #CBD5E1
+   - Surface:            #F8FAFC / #FFFFFF
+   ========================================================================== */
+
+:root {
+  --ss-navy: #0B2545;
+  --ss-navy-soft: #0F2C4C;
+  --ss-teal: #168A84;
+  --ss-teal-bright: #1D9A93;
+  --ss-blue: #1A73E8;
+  --ss-blue-bright: #2589F5;
+  --ss-slate: #94A3B8;
+  --ss-border: #CBD5E1;
+  --ss-surface: #F8FAFC;
+  --ss-white: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--ss-surface);
+  color: var(--ss-navy);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Precision Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+  border: 2px solid #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Glassmorphic Sticky Navbar */
+.nav-glass {
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(203, 213, 225, 0.55);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.nav-glass.is-scrolled {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom-color: rgba(203, 213, 225, 0.85);
+  box-shadow: 0 10px 30px -15px rgba(11, 37, 69, 0.12);
+}
+
+/* Clinical Blueprint Grid Pattern */
+.clinical-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 44, 76, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 44, 76, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.clinical-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Subtle Surface Glass Panel */
+.glass-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(203, 213, 225, 0.72);
+  box-shadow: 0 20px 50px -24px rgba(11, 37, 69, 0.14);
+}
+
+/* Phase & Feature Card Hover Lift */
+.phase-card {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.phase-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px -20px rgba(11, 37, 69, 0.14), 0 4px 14px -4px rgba(22, 138, 132, 0.10);
+  border-color: rgba(22, 138, 132, 0.45);
+}
+
+.feature-card {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -20px rgba(11, 37, 69, 0.13);
+  border-color: rgba(26, 115, 232, 0.38);
+}
+
+/* Smartphone Device Mockup Elevation */
+.device-frame {
+  box-shadow:
+    0 32px 64px -18px rgba(11, 37, 69, 0.24),
+    0 12px 24px -10px rgba(11, 37, 69, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+/* Interactive Checklist Item Micro-Interaction */
+.checklist-row {
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.checklist-row:active {
+  transform: scale(0.99);
+}
+
+.checklist-box {
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.checklist-row[data-checked="true"] .checklist-box {
+  background-color: var(--ss-blue);
+  border-color: var(--ss-blue);
+  transform: scale(1.03);
+}
+
+.checklist-row[data-checked="true"] .checklist-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checklist-check {
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Phase Pill Tabs inside Simulator */
+.sim-tab {
+  transition: all 0.22s ease;
+}
+
+.sim-tab[aria-selected="true"] {
+  background-color: #FFFFFF;
+  color: var(--ss-navy);
+  box-shadow: 0 2px 8px -2px rgba(11, 37, 69, 0.14);
+}
+
+/* Nav Active Link Indicator */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--ss-teal);
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  width: 100%;
+}
+
+/* Subtle Keyframes */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.35);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulseSoft 2.4s ease-in-out infinite;
+}
+
+/* Fallback Reveal (when AOS CDN is unavailable or before hydration) */
+.reveal-fallback {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-fallback.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Modal Backdrop Transition */
+.modal-backdrop {
+  transition: opacity 0.22s ease;
+}
+
+.modal-panel {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+/* Accessible Focus Rings */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ss-blue);
+  outline-offset: 2px;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-pulse-dot {
+    animation: none;
+  }
+  .phase-card:hover,
+  .feature-card:hover {
+    transform: none;
+  }
+}
