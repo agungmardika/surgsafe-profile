@@ -17,10 +17,11 @@ Dibangun sebagai situs statis yang ringan, steril, dan presisi tanpa *build tool
 ## Fitur Utama Website
 
 1. **Sticky Glassmorphic Navbar & Mobile Drawer** — Navigasi responsif dengan *scroll spy* aktif dan akses cepat ke bagian utama halaman.
-2. **Simulasi Interaktif WHO Surgical Safety Checklist** — Mockup aplikasi mobile di bagian Hero yang dapat diklik langsung untuk berpindah antar fase (*Sign In*, *Time Out*, *Sign Out*), mencentang butir keselamatan, memantau progress verifikasi secara *real-time*, dan melihat pembaruan stempel waktu audit.
+2. **Simulasi Interaktif Aplikasi SurgSafe** — Mockup aplikasi mobile di bagian Hero dengan simulasi **Speech-to-Text (input suara)**, **Auto-Save Real-Time**, toggle **Offline-First & Auto-Sync**, 5 peran aktif tim bedah, serta verifikasi interaktif 3 fase WHO (*Sign In*, *Time Out*, *Sign Out*).
 3. **3 Fase Keselamatan Operasi (Staggered Cards)** — Penjelasan terstruktur tahapan *Sign In*, *Time Out*, dan *Sign Out* yang terhubung langsung ke simulasi interaktif.
-4. **Keunggulan Fitur & Visi Klinis** — Menjelaskan validasi input *real-time*, *audit trail* digital, kolaborasi lintas tim (bedah, anestesi, perawat), dan enkripsi data klinis.
-5. **Halaman Kebijakan Privasi (`privacy.html`)** — Dokumen privasi lengkap untuk kepatuhan rilis aplikasi Android di Google Play Store, termasuk prosedur permintaan penghapusan akun & data (*Data Deletion*).
+4. **Showcase Fitur Lengkap Aplikasi** — Menyoroti 3 fitur unggulan (**Speech-to-Text**, **Auto-Save Real-Time**, **Offline-First**), **Kolaborasi 5 Peran Tim Bedah** (*Dokter Bedah/Operator*, *Asisten Bedah*, *Dokter & Penata Anestesi*, *Perawat Instrumen/Scrub*, *Perawat Sirkuler*), validasi fase kritis, *audit trail*, riwayat kasus & hitung instrumen, serta enkripsi data.
+5. **Animasi Scroll Dua Arah** — AOS dikonfigurasi dengan `once: false` dan `mirror: true` sehingga animasi tampil ulang saat *scroll down* maupun *scroll up*.
+6. **Halaman Kebijakan Privasi (`privacy.html`)** — Dokumen privasi lengkap untuk kepatuhan rilis aplikasi Android di Google Play Store, termasuk prosedur permintaan penghapusan akun & data (*Data Deletion*).
 
 ---
 
@@ -29,7 +30,7 @@ Dibangun sebagai situs statis yang ringan, steril, dan presisi tanpa *build tool
 - **HTML5 Semantik** (SEO & aksesibilitas dasar)
 - **Tailwind CSS** via CDN (`https://cdn.tailwindcss.com`)
 - **Vanilla JavaScript** (tanpa ketergantungan Node.js / bundler)
-- **AOS (Animate On Scroll)** via CDN dengan konfigurasi `once: true` dan *offline fallback*
+- **AOS (Animate On Scroll)** via CDN dengan konfigurasi `once: false` & `mirror: true` (serta *IntersectionObserver fallback*)
 - **Google Fonts:** *Plus Jakarta Sans* (Heading) & *Inter* (Body)
 
 ---

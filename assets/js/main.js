@@ -1,10 +1,15 @@
 /**
  * SurgSafe — Main Interactive Script
+ * - Repeating Scroll Animations (Scroll Down & Scroll Up via AOS mirror: true)
  * - Sticky Glassmorphic Navbar & Scroll Spy
  * - Accessible Mobile Navigation Drawer
- * - AOS Initialization with Offline Safety
  * - Seamless PNG Logo Detection with SVG Shield Fallback
- * - Interactive WHO Surgical Safety Checklist Simulator (3 Phases)
+ * - Detailed Interactive SurgSafe Mobile App Simulator:
+ *   * 3 WHO Phases (Sign In, Time Out, Sign Out)
+ *   * 5 Surgical Team Roles (Operator, Asisten Bedah, Dokter & Penata Anestesi, Scrub Nurse, Sirkuler)
+ *   * Speech-to-Text Voice Dictation Input
+ *   * Real-Time Auto-Save Indicator
+ *   * Offline-First Mode Toggle & Auto-Sync Queue
  * - Download App Modal & Email Clipboard Copy
  */
 
@@ -12,23 +17,55 @@
   'use strict';
 
   /* --------------------------------------------------------------------------
-     1. AOS (Animate On Scroll) Initialization
+     1. AOS (Animate On Scroll) — Replays on BOTH Scroll Down & Scroll Up
      -------------------------------------------------------------------------- */
   function initScrollAnimations() {
+    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     if (typeof window.AOS !== 'undefined') {
       window.AOS.init({
-        once: true,
-        duration: 700,
+        once: false,       // replay animation whenever element re-enters viewport
+        mirror: true,      // animate out when scrolling past & replay on scroll up
+        duration: 680,
         easing: 'ease-out-cubic',
-        offset: 48,
+        offset: 56,
+        anchorPlacement: 'top-bottom',
         disable: function () {
-          return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          return prefersReduced;
         }
       });
-    } else {
-      // Fallback: ensure elements with data-aos remain visible if CDN fails
+
+      // Refresh AOS measurements once fonts/Tailwind CDN finish layout
+      window.addEventListener('load', function () {
+        if (typeof window.AOS !== 'undefined') {
+          window.AOS.refreshHard();
+        }
+      });
+    } else if (!prefersReduced && 'IntersectionObserver' in window) {
+      // Graceful fallback IntersectionObserver supporting both scroll up & down
       var aosElements = document.querySelectorAll('[data-aos]');
       aosElements.forEach(function (el) {
+        el.classList.add('reveal-fallback');
+      });
+
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            } else {
+              entry.target.classList.remove('is-visible');
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      aosElements.forEach(function (el) {
+        observer.observe(el);
+      });
+    } else {
+      document.querySelectorAll('[data-aos]').forEach(function (el) {
         el.style.opacity = '1';
         el.style.transform = 'none';
       });
@@ -150,14 +187,12 @@
       setMenuState(!currentlyOpen);
     });
 
-    // Close menu when clicking a navigation link inside it
     mobileMenu.querySelectorAll('a, button[data-close-mobile]').forEach(function (item) {
       item.addEventListener('click', function () {
         setMenuState(false);
       });
     });
 
-    // Close on Escape key
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
         setMenuState(false);
@@ -165,7 +200,6 @@
       }
     });
 
-    // Reset on resize to desktop breakpoint
     window.addEventListener('resize', function () {
       if (window.innerWidth >= 1024 && toggleBtn.getAttribute('aria-expanded') === 'true') {
         setMenuState(false);
@@ -174,7 +208,11 @@
   }
 
   /* --------------------------------------------------------------------------
-     5. Interactive WHO Surgical Safety Checklist Simulator
+     5. Detailed Interactive SurgSafe App Simulator
+        - 3 WHO Phases + 5 Surgical Team Roles
+        - Speech-to-Text Input Simulation
+        - Real-Time Auto-Save Feedback
+        - Offline-First Toggle & Local Sync Queue
      -------------------------------------------------------------------------- */
   function initChecklistSimulator() {
     var listContainer = document.getElementById('sim-checklist-items');
@@ -188,51 +226,79 @@
     var progressTextEl = document.getElementById('sim-progress-text');
     var globalCountEl = document.getElementById('sim-global-count');
     var auditTimeEl = document.getElementById('sim-audit-time');
+    var saveDotEl = document.getElementById('sim-save-dot');
     var verifyBtn = document.getElementById('sim-verify-btn');
     var simulatorCard = document.getElementById('sim-device-card');
+
+    // Offline-First & Speech-to-Text DOM elements
+    var offlineToggleBtn = document.getElementById('sim-offline-toggle');
+    var offlineLabelEl = document.getElementById('sim-offline-label');
+    var offlineDotEl = document.getElementById('sim-offline-dot');
+    var syncBadgeEl = document.getElementById('sim-sync-badge');
+
+    var noteInputEl = document.getElementById('sim-note-input');
+    var micBtnEl = document.getElementById('sim-mic-btn');
+    var micIconEl = document.getElementById('sim-mic-icon');
+    var micWaveEl = document.getElementById('sim-mic-wave');
+    var micStatusEl = document.getElementById('sim-mic-status');
 
     var phases = {
       'sign-in': {
         code: 'FASE 01',
         title: 'Sign In',
         subtitle: 'Sebelum Induksi Anestesi',
-        role: 'Perawat & Dokter Anestesi',
+        note: 'Alergi tidak ada, akses IV 18G paten.',
+        sampleDictation: 'Identitas pasien terkonfirmasi, site marking jelas, akses IV 18G paten, risiko perdarahan rendah.',
         items: [
-          { id: 'si-1', label: 'Identitas pasien, lokasi, prosedur & persetujuan dikonfirmasi', role: 'Pasien / Tim', checked: true },
-          { id: 'si-2', label: 'Area operasi telah ditandai (site marking)', role: 'Tim Bedah', checked: true },
-          { id: 'si-3', label: 'Mesin anestesi, obat & pulse oximeter berfungsi baik', role: 'Anestesi', checked: true },
-          { id: 'si-4', label: 'Riwayat alergi, risiko jalan napas & perdarahan terverifikasi', role: 'Anestesi', checked: false }
+          { id: 'si-1', label: 'Identitas pasien, lokasi, prosedur & persetujuan dikonfirmasi', role: 'Perawat Sirkuler', checked: true, time: '08:31' },
+          { id: 'si-2', label: 'Area operasi telah ditandai (site marking) dengan jelas', role: 'Dokter Bedah', checked: true, time: '08:32' },
+          { id: 'si-3', label: 'Mesin anestesi, obat & pulse oximeter berfungsi normal', role: 'Dokter & Penata Anestesi', checked: true, time: '08:34' },
+          { id: 'si-4', label: 'Skrining alergi, jalan napas & risiko kehilangan darah', role: 'Dokter & Penata Anestesi', checked: false, time: '' }
         ]
       },
       'time-out': {
         code: 'FASE 02',
         title: 'Time Out',
         subtitle: 'Sebelum Insisi Kulit',
-        role: 'Seluruh Tim Kamar Operasi',
+        note: '',
+        sampleDictation: 'Seluruh 5 peran tim siap, antibiotik profilaksis Sefazolin 2g IV diberikan pukul 08:20 WIB.',
         items: [
-          { id: 'to-1', label: 'Seluruh anggota tim memperkenalkan nama & peran klinis', role: 'Semua Tim', checked: true },
-          { id: 'to-2', label: 'Konfirmasi ulang nama pasien, prosedur & lokasi insisi', role: 'Operator', checked: true },
-          { id: 'to-3', label: 'Antibiotik profilaksis diberikan dalam 60 menit terakhir', role: 'Anestesi', checked: false },
-          { id: 'to-4', label: 'Antisipasi kejadian kritis & tinjauan pencitraan penting', role: 'Bedah & Perawat', checked: false }
+          { id: 'to-1', label: 'Perkenalan nama & 5 peran tim kamar operasi selesai', role: 'Perawat Sirkuler', checked: true, time: '08:39' },
+          { id: 'to-2', label: 'Konfirmasi ulang pasien, prosedur & lokasi insisi steril', role: 'Dokter Bedah & Asisten', checked: true, time: '08:40' },
+          { id: 'to-3', label: 'Antibiotik profilaksis diberikan dalam 60 menit terakhir', role: 'Dokter & Penata Anestesi', checked: false, time: '' },
+          { id: 'to-4', label: 'Sterilitas alat, indikator & pencitraan diagnostik siap', role: 'Perawat Instrumen', checked: false, time: '' }
         ]
       },
       'sign-out': {
         code: 'FASE 03',
         title: 'Sign Out',
         subtitle: 'Sebelum Pasien Keluar Kamar Operasi',
-        role: 'Perawat Sirkuler & Operator',
+        note: '',
+        sampleDictation: 'Hitung akhir kasa 20/20, instrumen dan jarum lengkap, spesimen patologi berlabel benar.',
         items: [
-          { id: 'so-1', label: 'Konfirmasi verbal nama tindakan operasi yang dilakukan', role: 'Perawat', checked: true },
-          { id: 'so-2', label: 'Penghitungan akhir instrumen, kasa & jarum dinyatakan lengkap', role: 'Instrumenter', checked: false },
-          { id: 'so-3', label: 'Pelabelan spesimen patologi sesuai identitas pasien', role: 'Perawat', checked: false },
-          { id: 'so-4', label: 'Rencana pemulihan pascaoperasi & catatan alat dibahas', role: 'Tim Bedah', checked: false }
+          { id: 'so-1', label: 'Konfirmasi verbal nama tindakan operasi yang dilaksanakan', role: 'Dokter Bedah', checked: true, time: '10:12' },
+          { id: 'so-2', label: 'Penghitungan akhir instrumen, kasa & jarum dinyatakan lengkap', role: 'Perawat Instrumen', checked: false, time: '' },
+          { id: 'so-3', label: 'Pelabelan spesimen patologi sesuai identitas pasien', role: 'Perawat Sirkuler', checked: false, time: '' },
+          { id: 'so-4', label: 'Evaluasi alat & rencana pemulihan pascaoperasi dibahas', role: 'Asisten Bedah & Anestesi', checked: false, time: '' }
         ]
       }
     };
 
     var activePhaseKey = 'sign-in';
+    var isOfflineMode = false;
+    var pendingSyncCount = 0;
+    var saveTimer = null;
+    var dictationTimer = null;
+    var isDictating = false;
 
-    function formatClockNow() {
+    function formatClockShort() {
+      var now = new Date();
+      var hh = String(now.getHours()).padStart(2, '0');
+      var mm = String(now.getMinutes()).padStart(2, '0');
+      return hh + ':' + mm;
+    }
+
+    function formatClockFull() {
       var now = new Date();
       var hh = String(now.getHours()).padStart(2, '0');
       var mm = String(now.getMinutes()).padStart(2, '0');
@@ -252,23 +318,127 @@
       return { total: total, done: done };
     }
 
-    function updateAuditTimestamp() {
-      if (auditTimeEl) {
-        auditTimeEl.textContent = 'Log tersinkronisasi • ' + formatClockNow();
+    function updateConnectivityUI() {
+      if (!offlineToggleBtn || !offlineLabelEl || !offlineDotEl) return;
+
+      if (isOfflineMode) {
+        offlineToggleBtn.setAttribute('aria-pressed', 'true');
+        offlineToggleBtn.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/35 hover:bg-amber-400/30 transition-colors cursor-pointer';
+        offlineDotEl.className = 'w-1.5 h-1.5 rounded-full bg-amber-300';
+        offlineLabelEl.textContent = 'Offline-First (Lokal)';
+      } else {
+        offlineToggleBtn.setAttribute('aria-pressed', 'false');
+        offlineToggleBtn.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#1D9A93]/20 text-[#5EEAD4] border border-[#1D9A93]/35 hover:bg-[#1D9A93]/30 transition-colors cursor-pointer';
+        offlineDotEl.className = 'w-1.5 h-1.5 rounded-full bg-[#1D9A93]';
+        offlineLabelEl.textContent = 'Online • Cloud Sync';
       }
+
+      if (syncBadgeEl) {
+        if (isOfflineMode) {
+          syncBadgeEl.textContent = pendingSyncCount > 0 ? 'Antrean: ' + pendingSyncCount : 'Lokal DB';
+          syncBadgeEl.className = 'font-semibold text-amber-600 tabular-nums';
+        } else {
+          syncBadgeEl.textContent = 'Cloud Sync ✓';
+          syncBadgeEl.className = 'font-semibold text-[#168A84]';
+        }
+      }
+    }
+
+    function triggerAutoSave(reasonText) {
+      if (saveTimer) window.clearTimeout(saveTimer);
+
+      if (isOfflineMode) {
+        pendingSyncCount += 1;
+      }
+
+      if (auditTimeEl) {
+        auditTimeEl.textContent = isOfflineMode ? 'Menyimpan ke lokal...' : 'Menyimpan real-time...';
+      }
+      if (saveDotEl) {
+        saveDotEl.className = 'w-1.5 h-1.5 rounded-full bg-[#1A73E8] animate-ping';
+      }
+      updateConnectivityUI();
+
+      saveTimer = window.setTimeout(function () {
+        if (auditTimeEl) {
+          var prefix = isOfflineMode ? 'Tersimpan offline' : (reasonText || 'Tersimpan otomatis');
+          auditTimeEl.textContent = prefix + ' • ' + formatClockFull();
+        }
+        if (saveDotEl) {
+          saveDotEl.className = 'w-1.5 h-1.5 rounded-full ' + (isOfflineMode ? 'bg-amber-500' : 'bg-[#168A84]');
+        }
+      }, 320);
+    }
+
+    function stopDictation() {
+      if (dictationTimer) {
+        window.clearInterval(dictationTimer);
+        dictationTimer = null;
+      }
+      isDictating = false;
+      if (micBtnEl) {
+        micBtnEl.setAttribute('aria-pressed', 'false');
+        micBtnEl.classList.remove('bg-rose-600', 'hover:bg-rose-700', 'ring-4', 'ring-rose-500/20');
+        micBtnEl.classList.add('bg-[#1A73E8]', 'hover:bg-[#1565D0]');
+      }
+      if (micIconEl) micIconEl.classList.remove('hidden');
+      if (micWaveEl) micWaveEl.classList.add('hidden');
+      if (micStatusEl) {
+        micStatusEl.textContent = 'Ketuk mikrofon untuk input suara (Speech-to-Text)';
+        micStatusEl.className = 'text-[10px] text-slate-400 mt-1';
+      }
+    }
+
+    function startSimulatedDictation() {
+      var phase = phases[activePhaseKey];
+      if (!phase || !noteInputEl) return;
+
+      stopDictation();
+      isDictating = true;
+
+      if (micBtnEl) {
+        micBtnEl.setAttribute('aria-pressed', 'true');
+        micBtnEl.classList.remove('bg-[#1A73E8]', 'hover:bg-[#1565D0]');
+        micBtnEl.classList.add('bg-rose-600', 'hover:bg-rose-700', 'ring-4', 'ring-rose-500/20');
+      }
+      if (micIconEl) micIconEl.classList.add('hidden');
+      if (micWaveEl) micWaveEl.classList.remove('hidden');
+      if (micStatusEl) {
+        micStatusEl.textContent = 'Mendengarkan suara klinis (Bahasa Indonesia)...';
+        micStatusEl.className = 'text-[10px] font-semibold text-rose-600 mt-1';
+      }
+
+      var words = phase.sampleDictation.split(' ');
+      var idx = 0;
+      noteInputEl.value = '';
+      phase.note = '';
+
+      dictationTimer = window.setInterval(function () {
+        if (idx < words.length) {
+          phase.note = (phase.note ? phase.note + ' ' : '') + words[idx];
+          noteInputEl.value = phase.note;
+          noteInputEl.scrollLeft = noteInputEl.scrollWidth;
+          idx += 1;
+        } else {
+          stopDictation();
+          if (micStatusEl) {
+            micStatusEl.textContent = 'Transkrip suara selesai & tersimpan otomatis ✓';
+            micStatusEl.className = 'text-[10px] font-semibold text-[#168A84] mt-1';
+          }
+          triggerAutoSave('Transkrip suara tersimpan');
+        }
+      }, 150);
     }
 
     function renderPhase() {
       var phase = phases[activePhaseKey];
       if (!phase) return;
 
-      // Update tabs visual & ARIA state
       simTabs.forEach(function (tab) {
         var key = tab.getAttribute('data-phase');
         var isSelected = key === activePhaseKey;
         tab.setAttribute('aria-selected', String(isSelected));
 
-        // Update small status dot on each tab
         var tabItems = phases[key].items;
         var tabAllDone = tabItems.every(function (it) { return it.checked; });
         var dot = tab.querySelector('[data-tab-dot]');
@@ -317,12 +487,16 @@
         }
       }
 
+      if (noteInputEl) {
+        noteInputEl.value = phase.note || '';
+      }
+
       var stats = getGlobalStats();
       if (globalCountEl) {
         globalCountEl.textContent = stats.done + '/' + stats.total + ' Item WHO';
       }
 
-      // Render interactive checklist items safely via DOM nodes
+      // Render interactive checklist items
       listContainer.innerHTML = '';
       phase.items.forEach(function (item) {
         var row = document.createElement('button');
@@ -330,36 +504,39 @@
         row.setAttribute('data-checked', String(item.checked));
         row.setAttribute('aria-pressed', String(item.checked));
         row.className =
-          'checklist-row w-full text-left flex items-start gap-3 p-2.5 rounded-xl border cursor-pointer ' +
+          'checklist-row w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer ' +
           (item.checked
             ? 'bg-[#F0F9F8] border-[#168A84]/30'
             : 'bg-white border-slate-200/90 hover:border-[#1A73E8]/40 hover:bg-slate-50/80');
 
         row.innerHTML =
-          '<span class="checklist-box mt-0.5 shrink-0 w-5 h-5 rounded-md border flex items-center justify-center ' +
+          '<span class="checklist-box mt-0.5 shrink-0 w-[18px] h-[18px] rounded-md border flex items-center justify-center ' +
           (item.checked ? 'border-[#1A73E8] bg-[#1A73E8]' : 'border-slate-300 bg-white') +
           '">' +
-          '<svg class="checklist-check w-3.5 h-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<svg class="checklist-check w-3 h-3 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
           '<path d="M4.5 10.5l3.5 3.5 7.5-8" />' +
           '</svg>' +
           '</span>' +
           '<span class="flex-1 min-w-0">' +
-          '<span class="block text-[12.5px] leading-snug font-medium ' +
+          '<span class="block text-[12px] leading-snug font-medium ' +
           (item.checked ? 'text-[#0B2545]' : 'text-slate-700') +
           '">' +
           item.label +
           '</span>' +
-          '<span class="mt-0.5 inline-block text-[10.5px] font-medium ' +
-          (item.checked ? 'text-[#168A84]' : 'text-slate-400') +
-          '">' +
-          (item.checked ? 'Dikonfirmasi • ' : 'PIC: ') +
-          item.role +
+          '<span class="mt-0.5 flex items-center justify-between gap-2 text-[10px] font-medium">' +
+          '<span class="' + (item.checked ? 'text-[#168A84]' : 'text-slate-400') + ' truncate">' +
+          (item.checked ? 'Terkonfirmasi • ' : 'PIC: ') + item.role +
+          '</span>' +
+          (item.checked && item.time
+            ? '<span class="shrink-0 text-slate-400 tabular-nums">' + item.time + '</span>'
+            : '') +
           '</span>' +
           '</span>';
 
         row.addEventListener('click', function () {
           item.checked = !item.checked;
-          updateAuditTimestamp();
+          item.time = item.checked ? formatClockShort() : '';
+          triggerAutoSave('Tersimpan otomatis');
           renderPhase();
         });
 
@@ -372,30 +549,92 @@
       tab.addEventListener('click', function () {
         var phaseKey = tab.getAttribute('data-phase');
         if (phases[phaseKey]) {
+          stopDictation();
           activePhaseKey = phaseKey;
           renderPhase();
         }
       });
     });
 
+    // Offline-First Toggle interaction
+    if (offlineToggleBtn) {
+      offlineToggleBtn.addEventListener('click', function () {
+        isOfflineMode = !isOfflineMode;
+        if (!isOfflineMode && pendingSyncCount > 0) {
+          var synced = pendingSyncCount;
+          pendingSyncCount = 0;
+          updateConnectivityUI();
+          if (auditTimeEl) {
+            auditTimeEl.textContent = 'Menyinkronkan ' + synced + ' perubahan lokal...';
+          }
+          if (saveDotEl) {
+            saveDotEl.className = 'w-1.5 h-1.5 rounded-full bg-[#1A73E8] animate-ping';
+          }
+          window.setTimeout(function () {
+            if (auditTimeEl) {
+              auditTimeEl.textContent = synced + ' data tersinkronisasi • ' + formatClockFull();
+            }
+            if (saveDotEl) {
+              saveDotEl.className = 'w-1.5 h-1.5 rounded-full bg-[#168A84]';
+            }
+            updateConnectivityUI();
+          }, 700);
+        } else {
+          updateConnectivityUI();
+          if (auditTimeEl) {
+            auditTimeEl.textContent = isOfflineMode
+              ? 'Mode Offline aktif — data tetap aman di lokal'
+              : 'Terhubung Cloud • Auto-save aktif';
+          }
+          if (saveDotEl) {
+            saveDotEl.className = 'w-1.5 h-1.5 rounded-full ' + (isOfflineMode ? 'bg-amber-500' : 'bg-[#168A84]');
+          }
+        }
+      });
+    }
+
+    // Speech-to-Text Microphone button
+    if (micBtnEl) {
+      micBtnEl.addEventListener('click', function () {
+        if (isDictating) {
+          stopDictation();
+          triggerAutoSave('Catatan tersimpan');
+        } else {
+          startSimulatedDictation();
+        }
+      });
+    }
+
+    // Manual note typing with real-time auto-save
+    if (noteInputEl) {
+      noteInputEl.addEventListener('input', function () {
+        if (isDictating) stopDictation();
+        phases[activePhaseKey].note = noteInputEl.value;
+        triggerAutoSave('Catatan tersimpan');
+      });
+    }
+
     // Quick verify / reset current phase button
     if (verifyBtn) {
       verifyBtn.addEventListener('click', function () {
         var currentItems = phases[activePhaseKey].items;
         var allChecked = currentItems.every(function (i) { return i.checked; });
+        var nowStr = formatClockShort();
         currentItems.forEach(function (i) {
           i.checked = !allChecked;
+          i.time = i.checked ? nowStr : '';
         });
-        updateAuditTimestamp();
+        triggerAutoSave(allChecked ? 'Simulasi direset' : 'Fase tersimpan otomatis');
         renderPhase();
       });
     }
 
-    // Link from 3-Phase Cards to jump directly into Hero simulator phase
+    // Jump from 3-Phase Cards into Hero Simulator
     document.querySelectorAll('[data-open-sim-phase]').forEach(function (trigger) {
       trigger.addEventListener('click', function () {
         var targetPhase = trigger.getAttribute('data-open-sim-phase');
         if (phases[targetPhase]) {
+          stopDictation();
           activePhaseKey = targetPhase;
           renderPhase();
           if (simulatorCard) {
@@ -409,6 +648,29 @@
       });
     });
 
+    // Jump from Feature Highlight to test Speech-to-Text or Offline-First directly in Simulator
+    document.querySelectorAll('[data-sim-demo]').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        var action = trigger.getAttribute('data-sim-demo');
+        if (simulatorCard) {
+          simulatorCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          simulatorCard.classList.add('ring-4', 'ring-[#1A73E8]/30');
+          window.setTimeout(function () {
+            simulatorCard.classList.remove('ring-4', 'ring-[#1A73E8]/30');
+          }, 1200);
+        }
+
+        if (action === 'speech') {
+          window.setTimeout(startSimulatedDictation, 450);
+        } else if (action === 'offline' && offlineToggleBtn && !isOfflineMode) {
+          window.setTimeout(function () {
+            offlineToggleBtn.click();
+          }, 450);
+        }
+      });
+    });
+
+    updateConnectivityUI();
     renderPhase();
   }
 
@@ -456,7 +718,6 @@
       });
     }
 
-    // Copy official email helper
     var copyButtons = document.querySelectorAll('[data-copy-email]');
     copyButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {

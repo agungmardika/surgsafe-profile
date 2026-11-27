@@ -262,32 +262,32 @@
             <!-- Clinical Precision Highlights Strip -->
             <div class="pt-4 border-t border-slate-200/90 grid grid-cols-3 gap-4 max-w-lg">
               <div>
-                <p class="font-display font-bold text-lg sm:text-xl text-[#0B2545] tabular-nums">3 Fase</p>
-                <p class="text-xs text-slate-500 mt-0.5">Protokol Resmi WHO</p>
+                <p class="font-display font-bold text-base sm:text-lg text-[#0B2545]">Speech-to-Text</p>
+                <p class="text-xs text-slate-500 mt-0.5">Input Suara Hands-Free</p>
               </div>
               <div class="border-l border-slate-200/90 pl-4">
-                <p class="font-display font-bold text-lg sm:text-xl text-[#168A84]">Real-Time</p>
-                <p class="text-xs text-slate-500 mt-0.5">Validasi &amp; Audit Trail</p>
+                <p class="font-display font-bold text-base sm:text-lg text-[#168A84]">Auto-Save</p>
+                <p class="text-xs text-slate-500 mt-0.5">Simpan Real-Time</p>
               </div>
               <div class="border-l border-slate-200/90 pl-4">
-                <p class="font-display font-bold text-lg sm:text-xl text-[#1A73E8]">Terenkripsi</p>
-                <p class="text-xs text-slate-500 mt-0.5">Keamanan Data Klinis</p>
+                <p class="font-display font-bold text-base sm:text-lg text-[#1A73E8]">Offline-First</p>
+                <p class="text-xs text-slate-500 mt-0.5">Aktif Tanpa Sinyal</p>
               </div>
             </div>
           </div>
 
           <!-- Right Column: Interactive Mobile App UI Mockup -->
-          <div class="lg:col-span-6 xl:col-span-6 flex justify-center lg:justify-end" data-aos="zoom-in" data-aos-delay="120">
-            <div class="relative w-full max-w-[400px]">
+          <div class="lg:col-span-6 xl:col-span-6 flex justify-center lg:justify-end" data-aos="zoom-in" data-aos-delay="100">
+            <div class="relative w-full max-w-[420px]">
 
               <!-- Interactive Hint Pill above device -->
-              <div class="flex items-center justify-between mb-3 px-1">
+              <div class="flex items-center justify-between mb-3 px-1 gap-2">
                 <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F2C4C]">
                   <span class="w-2 h-2 rounded-full bg-[#1A73E8]"></span>
-                  Simulasi Interaktif Aplikasi Mobile
+                  Simulasi Interaktif Aplikasi
                 </span>
                 <span class="text-[11px] font-medium text-slate-500">
-                  Klik item untuk verifikasi
+                  Coba centang, dikte suara &amp; mode offline
                 </span>
               </div>
 
@@ -296,19 +296,24 @@
                 <div class="rounded-[1.5rem] bg-[#F8FAFC] overflow-hidden border border-slate-200/80">
 
                   <!-- Mobile Status & App Header -->
-                  <div class="bg-[#0B2545] text-white px-4 pt-3 pb-4">
-                    <div class="flex items-center justify-between text-[10px] font-medium text-slate-300 mb-3">
+                  <div class="bg-[#0B2545] text-white px-4 pt-3 pb-3.5">
+                    <div class="flex items-center justify-between text-[10px] font-medium text-slate-300 mb-2.5 gap-2">
                       <span class="tabular-nums">08:42 WIB</span>
-                      <span class="w-16 h-1.5 rounded-full bg-white/15"></span>
-                      <span class="inline-flex items-center gap-1 text-[#1D9A93] font-semibold">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#1D9A93]"></span>
-                        Terhubung
-                      </span>
+                      <button
+                        id="sim-offline-toggle"
+                        type="button"
+                        aria-pressed="false"
+                        title="Klik untuk menguji mode Offline-First"
+                        class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#1D9A93]/20 text-[#5EEAD4] border border-[#1D9A93]/35 hover:bg-[#1D9A93]/30 transition-colors cursor-pointer"
+                      >
+                        <span id="sim-offline-dot" class="w-1.5 h-1.5 rounded-full bg-[#1D9A93]"></span>
+                        <span id="sim-offline-label">Online • Cloud Sync</span>
+                      </button>
                     </div>
 
                     <div class="flex items-start justify-between gap-2">
                       <div>
-                        <p class="text-[10.5px] uppercase tracking-wider font-semibold text-[#1D9A93]">
+                        <p class="text-[10px] uppercase tracking-wider font-semibold text-[#1D9A93]">
                           OK-03 • Bedah Umum
                         </p>
                         <h2 class="font-display font-bold text-sm sm:text-[15px] text-white mt-0.5">
@@ -326,8 +331,17 @@
                       </span>
                     </div>
 
+                    <!-- Compact 5 Surgical Team Roles Active Bar -->
+                    <div class="mt-2.5 flex flex-wrap items-center gap-1">
+                      <span class="px-1.5 py-0.5 rounded-md bg-white/10 text-[9.5px] font-medium text-slate-200">1. Operator</span>
+                      <span class="px-1.5 py-0.5 rounded-md bg-white/10 text-[9.5px] font-medium text-slate-200">2. Asisten</span>
+                      <span class="px-1.5 py-0.5 rounded-md bg-white/10 text-[9.5px] font-medium text-slate-200">3. Anestesi</span>
+                      <span class="px-1.5 py-0.5 rounded-md bg-white/10 text-[9.5px] font-medium text-slate-200">4. Scrub</span>
+                      <span class="px-1.5 py-0.5 rounded-md bg-white/10 text-[9.5px] font-medium text-slate-200">5. Sirkuler</span>
+                    </div>
+
                     <!-- Interactive Phase Segmented Tabs -->
-                    <div class="mt-3.5 grid grid-cols-3 gap-1 p-1 rounded-xl bg-white/10" role="tablist" aria-label="Pilih fase WHO Surgical Safety Checklist">
+                    <div class="mt-3 grid grid-cols-3 gap-1 p-1 rounded-xl bg-white/10" role="tablist" aria-label="Pilih fase WHO Surgical Safety Checklist">
                       <button
                         type="button"
                         role="tab"
@@ -362,7 +376,7 @@
                   </div>
 
                   <!-- Active Phase Progress Bar & Status -->
-                  <div class="px-4 py-3 bg-white border-b border-slate-200/80">
+                  <div class="px-4 py-2.5 bg-white border-b border-slate-200/80">
                     <div class="flex items-center justify-between gap-2">
                       <div>
                         <p id="sim-phase-title" class="font-display font-bold text-sm text-[#0B2545]">
@@ -377,8 +391,8 @@
                       </span>
                     </div>
 
-                    <div class="mt-2.5 flex items-center gap-2.5">
-                      <div class="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+                    <div class="mt-2 flex items-center gap-2.5">
+                      <div class="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
                         <div
                           id="sim-progress-bar"
                           class="h-full rounded-full bg-[#1A73E8] transition-all duration-300"
@@ -392,12 +406,54 @@
                   </div>
 
                   <!-- Interactive Checklist Items Container -->
-                  <div id="sim-checklist-items" class="p-3.5 space-y-2 bg-[#F8FAFC] min-h-[252px]">
+                  <div id="sim-checklist-items" class="sim-scroll p-3 space-y-2 bg-[#F8FAFC] max-h-[244px] overflow-y-auto">
                     <!-- Populated dynamically by assets/js/main.js -->
                   </div>
 
-                  <!-- Mobile Action Footer & Audit Stamp -->
-                  <div class="px-4 py-3 bg-white border-t border-slate-200/80 space-y-2">
+                  <!-- Interactive Speech-to-Text Clinical Note Input -->
+                  <div class="px-3.5 py-2.5 bg-white border-t border-slate-200/80">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <label for="sim-note-input" class="text-[10.5px] font-bold uppercase tracking-wider text-[#0F2C4C]">
+                        Catatan Klinis (Speech-to-Text)
+                      </label>
+                      <span class="text-[10px] font-semibold text-[#168A84]">Auto-Save</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <input
+                        id="sim-note-input"
+                        type="text"
+                        placeholder="Ketik atau dikte catatan klinis..."
+                        class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200 text-[11.5px] text-[#0B2545] placeholder:text-slate-400 focus:outline-none focus:border-[#1A73E8] focus:bg-white transition-colors"
+                      />
+                      <button
+                        id="sim-mic-btn"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Aktifkan Speech-to-Text"
+                        title="Simulasi Speech-to-Text"
+                        class="shrink-0 w-9 h-9 rounded-xl bg-[#1A73E8] hover:bg-[#1565D0] text-white flex items-center justify-center shadow-sm transition-all duration-200 cursor-pointer"
+                      >
+                        <svg id="sim-mic-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
+                          <path d="M19 10v2a7 7 0 01-14 0v-2" />
+                          <line x1="12" y1="19" x2="12" y2="23" />
+                          <line x1="8" y1="23" x2="16" y2="23" />
+                        </svg>
+                        <span id="sim-mic-wave" class="hidden inline-flex items-center gap-0.5 h-3.5" aria-hidden="true">
+                          <span class="voice-wave-bar w-0.5 h-3 bg-white rounded-full"></span>
+                          <span class="voice-wave-bar w-0.5 h-3.5 bg-white rounded-full"></span>
+                          <span class="voice-wave-bar w-0.5 h-2.5 bg-white rounded-full"></span>
+                          <span class="voice-wave-bar w-0.5 h-3 bg-white rounded-full"></span>
+                        </span>
+                      </button>
+                    </div>
+                    <p id="sim-mic-status" class="text-[10px] text-slate-400 mt-1">
+                      Ketuk mikrofon untuk input suara (Speech-to-Text)
+                    </p>
+                  </div>
+
+                  <!-- Mobile Action Footer & Real-Time Auto-Save Stamp -->
+                  <div class="px-3.5 py-2.5 bg-[#F8FAFC] border-t border-slate-200/80 space-y-2">
                     <button
                       id="sim-verify-btn"
                       type="button"
@@ -405,9 +461,12 @@
                     >
                       Verifikasi Seluruh Item Sign In
                     </button>
-                    <div class="flex items-center justify-between text-[10.5px] text-slate-400">
-                      <span id="sim-audit-time" class="tabular-nums">Log tersinkronisasi • Siap audit</span>
-                      <span class="font-semibold text-[#168A84]">AES-256</span>
+                    <div class="flex items-center justify-between text-[10px] text-slate-500 gap-2">
+                      <span class="inline-flex items-center gap-1.5 min-w-0">
+                        <span id="sim-save-dot" class="w-1.5 h-1.5 rounded-full bg-[#168A84] shrink-0"></span>
+                        <span id="sim-audit-time" class="tabular-nums truncate">Tersimpan otomatis • Siap audit</span>
+                      </span>
+                      <span id="sim-sync-badge" class="shrink-0 font-semibold text-[#168A84]">Cloud Sync ✓</span>
                     </div>
                   </div>
 
@@ -423,8 +482,8 @@
                   </svg>
                 </div>
                 <div>
-                  <p class="text-xs font-bold text-[#0B2545] leading-tight">Kolaborasi Lintas Tim</p>
-                  <p class="text-[11px] text-slate-500">Bedah • Anestesi • Perawat</p>
+                  <p class="text-xs font-bold text-[#0B2545] leading-tight">5 Peran Tim Bedah Aktif</p>
+                  <p class="text-[10.5px] text-slate-500">Operator • Asisten • Anestesi • Scrub • Sirkuler</p>
                 </div>
               </div>
 
@@ -729,22 +788,218 @@
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6" data-aos="fade-up">
           <div class="max-w-2xl">
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#1A73E8]">
-              Fitur Utama Aplikasi
+              Fitur Lengkap Aplikasi SurgSafe
             </p>
             <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-[#0B2545] mt-2.5">
-              Dirancang untuk Kecepatan Klinis dan Akurasi Dokumentasi
+              Dirancang untuk Kecepatan Klinis, Tetap Andal Meski Tanpa Sinyal
             </h2>
           </div>
           <p class="text-sm sm:text-base text-slate-600 max-w-md leading-relaxed">
-            Antarmuka bersih dengan kontras tinggi agar mudah dioperasikan di lingkungan kamar operasi yang dinamis dan penuh konsentrasi.
+            Seluruh kapabilitas inti dari input suara <em>hands-free</em> hingga sinkronisasi otomatis untuk ritme kerja ruang bedah yang cepat.
           </p>
         </div>
 
-        <!-- 2x2 Precision Bento Feature Grid -->
-        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- ROW 1: 3 FLAGSHIP SPOTLIGHT FEATURES (Speech-to-Text, Real-Time Auto-Save, Offline-First) -->
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-          <!-- Feature 1: Validasi Input Real-Time -->
-          <div class="feature-card rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-7 sm:p-8 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="0">
+          <!-- Flagship 1: Speech-to-Text -->
+          <div class="spotlight-card relative rounded-2xl border border-[#1A73E8]/25 bg-gradient-to-b from-[#EEF5FE]/65 to-white p-7 flex flex-col justify-between overflow-hidden" data-aos="fade-up" data-aos-delay="0">
+            <div class="absolute top-0 inset-x-0 h-1 bg-[#1A73E8]"></div>
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-12 h-12 rounded-xl bg-[#1A73E8] text-white flex items-center justify-center shadow-sm shadow-[#1A73E8]/25">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
+                    <path d="M19 10v2a7 7 0 01-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="23" />
+                    <line x1="8" y1="23" x2="16" y2="23" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-[#1A73E8]/10 text-[#1A73E8] text-[11px] font-bold">
+                  Unggulan
+                </span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-[#0B2545] mt-5">
+                Speech-to-Text pada Input
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed mt-2">
+                Dikte catatan klinis, konfirmasi tindakan, dan observasi pascaoperasi langsung lewat suara dalam Bahasa Indonesia—cepat, <em>hands-free</em>, dan minim mengetik di kamar operasi.
+              </p>
+            </div>
+
+            <div class="mt-6 space-y-3">
+              <div class="rounded-xl bg-white border border-slate-200/90 p-3 flex items-center gap-3">
+                <span class="shrink-0 w-7 h-7 rounded-lg bg-[#EEF5FE] text-[#1A73E8] flex items-center justify-center">
+                  <span class="inline-flex items-center gap-0.5 h-3" aria-hidden="true">
+                    <span class="voice-wave-bar w-0.5 h-2.5 bg-[#1A73E8] rounded-full"></span>
+                    <span class="voice-wave-bar w-0.5 h-3 bg-[#1A73E8] rounded-full"></span>
+                    <span class="voice-wave-bar w-0.5 h-2 bg-[#1A73E8] rounded-full"></span>
+                  </span>
+                </span>
+                <span class="text-[11.5px] text-slate-600 italic truncate">"Antibiotik sefazolin 2g IV diberikan..."</span>
+              </div>
+              <button
+                type="button"
+                data-sim-demo="speech"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1A73E8] hover:text-[#0B2545] transition-colors"
+              >
+                Coba Speech-to-Text di Simulasi &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Flagship 2: Real-Time Auto-Save -->
+          <div class="spotlight-card relative rounded-2xl border border-[#168A84]/25 bg-gradient-to-b from-[#EBF7F6]/65 to-white p-7 flex flex-col justify-between overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+            <div class="absolute top-0 inset-x-0 h-1 bg-[#168A84]"></div>
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-12 h-12 rounded-xl bg-[#168A84] text-white flex items-center justify-center shadow-sm shadow-[#168A84]/25">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" />
+                    <polyline points="17 21 17 13 7 13 7 21" />
+                    <polyline points="7 3 7 8 15 8" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-[#168A84]/[0.12] text-[#168A84] text-[11px] font-bold">
+                  Unggulan
+                </span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-[#0B2545] mt-5">
+                Auto-Save Real-Time
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed mt-2">
+                Setiap centang checklist, input suara, dan perubahan status langsung tersimpan otomatis seketika tanpa tombol simpan manual—nol risiko data hilang di tengah prosedur.
+              </p>
+            </div>
+
+            <div class="mt-6 rounded-xl bg-white border border-slate-200/90 p-3 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-2 text-[11.5px] font-medium text-[#0B2545]">
+                <span class="w-2 h-2 rounded-full bg-[#168A84] animate-pulse-dot"></span>
+                Tersimpan otomatis
+              </span>
+              <span class="text-[11px] font-semibold text-[#168A84] tabular-nums">Real-Time</span>
+            </div>
+          </div>
+
+          <!-- Flagship 3: Offline-First -->
+          <div class="spotlight-card relative rounded-2xl border border-[#0B2545]/20 bg-gradient-to-b from-slate-100/80 to-white p-7 flex flex-col justify-between overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+            <div class="absolute top-0 inset-x-0 h-1 bg-[#0B2545]"></div>
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-12 h-12 rounded-xl bg-[#0B2545] text-white flex items-center justify-center shadow-sm shadow-[#0B2545]/25">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z" />
+                    <polyline points="9 14 12 11 15 14" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-[#0B2545]/[0.08] text-[#0B2545] text-[11px] font-bold">
+                  Unggulan
+                </span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-[#0B2545] mt-5">
+                Arsitektur Offline-First
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed mt-2">
+                Tetap beroperasi penuh di kamar bedah yang minim sinyal atau tanpa Wi-Fi. Data aman di penyimpanan lokal terenkripsi dan otomatis tersinkronisasi ke cloud saat koneksi kembali.
+              </p>
+            </div>
+
+            <div class="mt-6 space-y-3">
+              <div class="rounded-xl bg-white border border-slate-200/90 p-3 flex items-center justify-between gap-2">
+                <span class="text-[11.5px] font-medium text-[#0B2545]">DB Lokal &rarr; Auto-Sync Cloud</span>
+                <span class="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-700 text-[10.5px] font-bold">
+                  Zero Downtime
+                </span>
+              </div>
+              <button
+                type="button"
+                data-sim-demo="offline"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B2545] hover:text-[#168A84] transition-colors"
+              >
+                Uji Mode Offline di Simulasi &rarr;
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ROW 2: 5 SURGICAL TEAM ROLES (7 cols) + REAL-TIME VALIDATION (5 cols) -->
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+          <!-- Feature 4: Kolaborasi 5 Peran Tim Bedah -->
+          <div class="lg:col-span-7 feature-card rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-7 sm:p-8 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="0">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <div class="w-12 h-12 rounded-xl bg-[#0B2545]/[0.08] text-[#0B2545] border border-[#0B2545]/[0.12] flex items-center justify-center">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 00-3-3.87" />
+                    <path d="M16 3.13a4 4 0 010 7.75" />
+                  </svg>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200/90 text-xs font-bold text-[#0B2545] tabular-nums">
+                  5 Peran Tim Kamar Operasi
+                </span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-[#0B2545] mt-5">
+                Kolaborasi Lengkap 5 Peran Tim Bedah
+              </h3>
+              <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed mt-2">
+                Memetakan tanggung jawab lintas profesi (Tim Steril &amp; Non-Steril) secara jelas agar verifikasi verbal <em>Sign In</em>, <em>Time Out</em>, dan <em>Sign Out</em> berjalan sinkron tanpa miskomunikasi.
+              </p>
+            </div>
+
+            <!-- All 5 Surgical Team Roles Detailed Compactly -->
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="rounded-xl bg-white border border-slate-200/90 px-3.5 py-2.5 flex items-start gap-2.5">
+                <span class="mt-0.5 w-5 h-5 rounded-md bg-[#0B2545] text-white text-[10.5px] font-bold flex items-center justify-center shrink-0 tabular-nums">1</span>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-[#0B2545]">Dokter Bedah (Operator)</p>
+                  <p class="text-[11px] text-slate-500">Pemimpin prosedur &amp; konfirmasi insisi</p>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-white border border-slate-200/90 px-3.5 py-2.5 flex items-start gap-2.5">
+                <span class="mt-0.5 w-5 h-5 rounded-md bg-[#0F2C4C] text-white text-[10.5px] font-bold flex items-center justify-center shrink-0 tabular-nums">2</span>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-[#0B2545]">Asisten Bedah</p>
+                  <p class="text-[11px] text-slate-500">Asistensi langsung area steril operasi</p>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-white border border-slate-200/90 px-3.5 py-2.5 flex items-start gap-2.5">
+                <span class="mt-0.5 w-5 h-5 rounded-md bg-[#168A84] text-white text-[10.5px] font-bold flex items-center justify-center shrink-0 tabular-nums">3</span>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-[#168A84]">Dokter &amp; Penata Anestesi</p>
+                  <p class="text-[11px] text-slate-500">Induksi, jalan napas &amp; hemodinamik</p>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-white border border-slate-200/90 px-3.5 py-2.5 flex items-start gap-2.5">
+                <span class="mt-0.5 w-5 h-5 rounded-md bg-[#1A73E8] text-white text-[10.5px] font-bold flex items-center justify-center shrink-0 tabular-nums">4</span>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-[#1A73E8]">Perawat Instrumen (Scrub)</p>
+                  <p class="text-[11px] text-slate-500">Sterilitas &amp; hitung instrumen, kasa, jarum</p>
+                </div>
+              </div>
+
+              <div class="sm:col-span-2 rounded-xl bg-white border border-[#168A84]/30 px-3.5 py-2.5 flex items-start gap-2.5">
+                <span class="mt-0.5 w-5 h-5 rounded-md bg-[#1D9A93] text-white text-[10.5px] font-bold flex items-center justify-center shrink-0 tabular-nums">5</span>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-[#0B2545]">Perawat Sirkuler (Circulating Nurse)</p>
+                  <p class="text-[11px] text-slate-500">Koordinator checklist WHO, dokumentasi digital &amp; verifikasi pelabelan spesimen</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature 5: Validasi Input Real-Time -->
+          <div class="lg:col-span-5 feature-card rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-7 sm:p-8 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="120">
             <div>
               <div class="w-12 h-12 rounded-xl bg-[#EEF5FE] text-[#1A73E8] border border-[#1A73E8]/15 flex items-center justify-center">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -753,106 +1008,106 @@
                 </svg>
               </div>
               <h3 class="font-display font-bold text-xl text-[#0B2545] mt-5">
-                Validasi Input Real-Time
+                Validasi Input &amp; Gerbang Fase Kritis
               </h3>
               <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed mt-2.5">
-                Sistem secara otomatis memantau kelengkapan setiap butir keselamatan wajib dan memberi indikator visual jelas jika masih ada item kritis yang belum terkonfirmasi sebelum transisi fase.
+                Memantau kelengkapan setiap butir keselamatan wajib secara langsung dan memberi peringatan visual jelas bila masih ada item kritis yang terlewat sebelum lanjut ke tahap berikutnya.
               </p>
             </div>
-            <!-- Compact Clinical UI Micro-Preview -->
-            <div class="mt-6 rounded-xl bg-white border border-slate-200/80 p-3.5 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#168A84] shrink-0"></span>
-                <span class="text-xs font-medium text-[#0B2545] truncate">Pencegahan item kritis terlewat</span>
+
+            <div class="mt-6 space-y-2.5">
+              <div class="rounded-xl bg-white border border-slate-200/80 p-3 flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-2 text-xs font-medium text-[#0B2545]">
+                  <span class="w-2 h-2 rounded-full bg-[#168A84]"></span>
+                  Progres Fase Real-Time
+                </span>
+                <span class="px-2 py-0.5 rounded-md bg-[#EBF7F6] text-[#168A84] text-[11px] font-bold">
+                  100% Tervalidasi
+                </span>
               </div>
-              <span class="shrink-0 px-2.5 py-1 rounded-md bg-[#EBF7F6] text-[#168A84] text-[11px] font-bold">
-                100% Tervalidasi
-              </span>
+              <div class="rounded-xl bg-white border border-slate-200/80 p-3 flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-2 text-xs font-medium text-[#0B2545]">
+                  <span class="w-2 h-2 rounded-full bg-[#1A73E8]"></span>
+                  Pencegahan Item Terlewat
+                </span>
+                <span class="text-[11px] font-semibold text-slate-500">Sign In &rarr; Out</span>
+              </div>
             </div>
           </div>
 
-          <!-- Feature 2: Rekam Jejak & Audit Trail Digital -->
-          <div class="feature-card rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-7 sm:p-8 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
+        </div>
+
+        <!-- ROW 3: 3 OPERATIONAL & SECURITY PRECISION CARDS -->
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Feature 6: Audit Trail & Ekspor Laporan -->
+          <div class="feature-card rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-7 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="0">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-[#EBF7F6] text-[#168A84] border border-[#168A84]/20 flex items-center justify-center">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <div class="w-11 h-11 rounded-xl bg-[#EBF7F6] text-[#168A84] border border-[#168A84]/20 flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
                   <polyline points="14 2 14 8 20 8" />
                   <line x1="9" y1="13" x2="15" y2="13" />
                   <line x1="9" y1="17" x2="13" y2="17" />
                 </svg>
               </div>
-              <h3 class="font-display font-bold text-xl text-[#0B2545] mt-5">
-                Rekam Jejak &amp; Audit Trail Digital
+              <h3 class="font-display font-bold text-lg text-[#0B2545] mt-4">
+                Audit Trail &amp; Ekspor Laporan
               </h3>
-              <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed mt-2.5">
-                Setiap verifikasi tercatat lengkap bersama stempel waktu (<em>timestamp</em>) dan identitas penanggung jawab fase, memudahkan evaluasi mutu klinis dan pemenuhan dokumen akreditasi rumah sakit.
+              <p class="text-sm text-slate-600 leading-relaxed mt-2">
+                Rekam jejak digital dengan stempel waktu presisi dan identitas penanggung jawab fase—siap diekspor untuk komite mutu &amp; akreditasi RS.
               </p>
             </div>
-            <!-- Compact Clinical Audit Micro-Preview -->
-            <div class="mt-6 rounded-xl bg-white border border-slate-200/80 p-3.5 flex items-center justify-between gap-3">
-              <div class="text-xs text-slate-600 tabular-nums truncate">
-                <span class="font-semibold text-[#0B2545]">Log #TO-02</span> • Time Out terkonfirmasi
-              </div>
-              <span class="shrink-0 text-[11px] font-semibold text-slate-400 tabular-nums">
-                08:42:15 WIB
-              </span>
+            <div class="mt-5 rounded-xl bg-white border border-slate-200/80 px-3 py-2.5 flex items-center justify-between text-[11px]">
+              <span class="font-semibold text-[#0B2545]">Log #TO-02</span>
+              <span class="text-slate-400 tabular-nums">08:42:15 WIB</span>
             </div>
           </div>
 
-          <!-- Feature 3: Kolaborasi Tim Bedah, Anestesi & Perawat -->
-          <div class="feature-card rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-7 sm:p-8 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="180">
+          <!-- Feature 7: Manajemen Kasus & Hitung Instrumen -->
+          <div class="feature-card rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-7 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-[#0B2545]/[0.08] text-[#0B2545] border border-[#0B2545]/[0.12] flex items-center justify-center">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M23 21v-2a4 4 0 00-3-3.87" />
-                  <path d="M16 3.13a4 4 0 010 7.75" />
+              <div class="w-11 h-11 rounded-xl bg-[#0B2545]/[0.08] text-[#0B2545] border border-[#0B2545]/[0.12] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+                  <rect x="9" y="3" width="6" height="4" rx="1" />
+                  <path d="M9 12h6" />
+                  <path d="M9 16h4" />
                 </svg>
               </div>
-              <h3 class="font-display font-bold text-xl text-[#0B2545] mt-5">
-                Kolaborasi Tim Bedah, Anestesi &amp; Perawat
+              <h3 class="font-display font-bold text-lg text-[#0B2545] mt-4">
+                Riwayat Kasus &amp; Hitung Instrumen
               </h3>
-              <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed mt-2.5">
-                Memperjelas pembagian tanggung jawab lintas profesi di ruang operasi agar komunikasi verbal saat <em>Sign In</em>, <em>Time Out</em>, dan <em>Sign Out</em> berlangsung konsisten tanpa miskomunikasi.
+              <p class="text-sm text-slate-600 leading-relaxed mt-2">
+                Pencarian cepat riwayat prosedur operasi, pemantauan status fase aktif, serta pencatatan terstruktur untuk jumlah kasa, jarum, instrumen, dan spesimen.
               </p>
             </div>
-            <!-- Compact Team Roles Strip -->
-            <div class="mt-6 flex flex-wrap items-center gap-2">
-              <span class="px-3 py-1 rounded-lg bg-white border border-slate-200/90 text-[11.5px] font-semibold text-[#0B2545]">
-                Dokter Bedah
-              </span>
-              <span class="px-3 py-1 rounded-lg bg-white border border-slate-200/90 text-[11.5px] font-semibold text-[#168A84]">
-                Dokter Anestesi
-              </span>
-              <span class="px-3 py-1 rounded-lg bg-white border border-slate-200/90 text-[11.5px] font-semibold text-[#1A73E8]">
-                Perawat Perioperatif
-              </span>
+            <div class="mt-5 rounded-xl bg-white border border-slate-200/80 px-3 py-2.5 flex items-center justify-between text-[11px]">
+              <span class="font-medium text-slate-600">Kasa • Jarum • Instrumen</span>
+              <span class="font-bold text-[#168A84]">Tercatat Rapi</span>
             </div>
           </div>
 
-          <!-- Feature 4: Keamanan Data Terenkripsi -->
-          <div class="feature-card rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-7 sm:p-8 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="260">
+          <!-- Feature 8: Keamanan Data Terenkripsi -->
+          <div class="feature-card rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-7 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-[#EEF5FE] text-[#1A73E8] border border-[#1A73E8]/15 flex items-center justify-center">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <div class="w-11 h-11 rounded-xl bg-[#EEF5FE] text-[#1A73E8] border border-[#1A73E8]/15 flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                   <path d="M7 11V7a5 5 0 0110 0v4" />
                 </svg>
               </div>
-              <h3 class="font-display font-bold text-xl text-[#0B2545] mt-5">
+              <h3 class="font-display font-bold text-lg text-[#0B2545] mt-4">
                 Keamanan Data Terenkripsi
               </h3>
-              <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed mt-2.5">
-                Seluruh pertukaran dan penyimpanan data dilindungi dengan enkripsi modern, pembatasan akses berbasis peran pengguna, serta tata kelola privasi yang selaras dengan regulasi perlindungan data pribadi.
+              <p class="text-sm text-slate-600 leading-relaxed mt-2">
+                Enkripsi TLS/HTTPS saat transmisi, penyimpanan lokal &amp; cloud terenkripsi (AES-256), serta kontrol akses berbasis peran sesuai prinsip UU PDP.
               </p>
             </div>
-            <!-- Compact Security Strip -->
-            <div class="mt-6 rounded-xl bg-white border border-slate-200/80 p-3.5 flex items-center justify-between gap-3">
-              <span class="text-xs font-medium text-[#0B2545]">Transmisi TLS/HTTPS &amp; Akses Terbatas</span>
-              <a href="privacy.html" class="shrink-0 text-[11px] font-semibold text-[#1A73E8] hover:underline">
-                Kebijakan Privasi &rarr;
+            <div class="mt-5 rounded-xl bg-white border border-slate-200/80 px-3 py-2.5 flex items-center justify-between text-[11px]">
+              <span class="font-medium text-[#0B2545]">TLS/HTTPS &amp; AES-256</span>
+              <a href="privacy.html" class="font-semibold text-[#1A73E8] hover:underline">
+                Privasi &rarr;
               </a>
             </div>
           </div>

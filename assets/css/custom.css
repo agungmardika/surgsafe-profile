@@ -222,12 +222,66 @@ h1, h2, h3, h4, h5, h6, .font-display {
   }
 }
 
+@keyframes waveBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
 .animate-float-slow {
   animation: floatSlow 5.5s ease-in-out infinite;
 }
 
 .animate-pulse-dot {
   animation: pulseSoft 2.4s ease-in-out infinite;
+}
+
+.voice-wave-bar {
+  transform-origin: center;
+  animation: waveBar 0.75s ease-in-out infinite;
+}
+
+.voice-wave-bar:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.voice-wave-bar:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.voice-wave-bar:nth-child(4) {
+  animation-delay: 0.36s;
+}
+
+/* Custom thin scrollbar inside phone checklist */
+.sim-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sim-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sim-scroll::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+/* Flagship Spotlight Card Accent */
+.spotlight-card {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.spotlight-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 48px -22px rgba(11, 37, 69, 0.16);
+  border-color: rgba(22, 138, 132, 0.45);
 }
 
 /* Fallback Reveal (when AOS CDN is unavailable or before hydration) */
@@ -264,11 +318,13 @@ button:focus-visible {
     scroll-behavior: auto;
   }
   .animate-float-slow,
-  .animate-pulse-dot {
+  .animate-pulse-dot,
+  .voice-wave-bar {
     animation: none;
   }
   .phase-card:hover,
-  .feature-card:hover {
+  .feature-card:hover,
+  .spotlight-card:hover {
     transform: none;
   }
 }
