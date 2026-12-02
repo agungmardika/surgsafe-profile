@@ -9,6 +9,7 @@ Dibangun sebagai situs statis yang ringan, steril, dan presisi tanpa *build tool
 ## Tautan Penting
 
 - **Website Utama:** [https://surgsafe.id](https://surgsafe.id)
+- **Unduh SurgSafe v1.2 (Android APK):** [Google Drive — SurgSafe v1.2 APK](https://drive.google.com/file/d/1Jn3VhAeFJ45fW-ziZfav1GNGKAvA7SaV/view?usp=sharing)
 - **Kebijakan Privasi (Google Play Store):** [https://surgsafe.id/privacy.html](https://surgsafe.id/privacy.html)
 - **Kontak Resmi:** [surgsafe.id@gmail.com](mailto:surgsafe.id@gmail.com)
 
